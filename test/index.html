@@ -173,7 +173,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030f;font-family:
     <button onclick="openCodex(0)" style="padding:7px 22px;border-radius:18px;background:rgba(176,38,255,.1);border:1.5px solid rgba(176,38,255,.5);color:#c08bff;font-size:12px;cursor:pointer">📚 图鉴</button>
     <button onclick="openAttrPanel()" style="padding:7px 22px;border-radius:18px;background:rgba(61,255,122,.1);border:1.5px solid rgba(61,255,122,.5);color:#7dffa0;font-size:12px;cursor:pointer">⚡ 属性</button>
   </div>
-  <div id="verTag" style="text-align:center;font-size:10px;color:#3a4568;margin-top:6px;letter-spacing:1px">正式版 v12.8</div>
+  <div id="verTag" style="text-align:center;font-size:10px;color:#3a4568;margin-top:6px;letter-spacing:1px">正式版 v12.9</div>
   
   <div style="margin-top:10px;text-align:center">
     <div style="font-size:11px;color:#6a7fb8;margin-bottom:6px">选择角色</div>
@@ -8150,6 +8150,7 @@ function w3WeaponMesh(ty,skin,L,T,skinId){
   var gripX=ty==="staff"?-len*.24:ty==="drone"?-h*.5:-len*.08;
   var gripY=ty==="drone"?0:h*.9;
   var muzzleX=ty==="staff"?len*.725:ty==="drone"?h*2.4:len*(ty==="sniper"?.98:.87);
+  w3SkinRebuild(P,ty,skin,L,0,skinId);
   return {mesh:P,len:len,h:h,tier:tier,coreFaces:coreFaces,grip:[gripX,gripY,0],muzzle:[muzzleX,0,0]};
 }
 function w3Project(model,W,H,T){
@@ -10262,7 +10263,7 @@ function closePatchNote(){
 (function(){
   try{
     var seen=localStorage.getItem("njs_patch");
-    if(seen!=="v12.8"){
+    if(seen!=="v12.9"){
       var d=document.getElementById("patchNote");
       if(d)d.style.display="flex";
       var sc=document.getElementById("patchScroll");
@@ -14935,7 +14936,7 @@ try{ setTimeout(function(){ if(typeof pendCount==="function"&&pendCount()>0)lbFl
       <button onclick="closePatchNote()" style="position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(13,17,38,.7);border:1.5px solid rgba(0,242,255,.5);color:#7fdcff;font-size:18px;line-height:1;cursor:pointer;pointer-events:auto;box-shadow:0 0 10px rgba(0,242,255,.25);padding:0">✕</button>
     </div>
     <div id="patchDate" style="text-align:center;margin-bottom:12px">
-    <div style="font-size:13px;font-weight:600;color:#9fb8e8;letter-spacing:1px">正式版 v12.8</div>
+    <div style="font-size:13px;font-weight:600;color:#9fb8e8;letter-spacing:1px">正式版 v12.9</div>
     <div id="patchDateText" style="font-size:10px;color:#5a6f9e;margin-top:3px;letter-spacing:1px">更新于 2026 年 10 月 30 日 23:38</div>
   </div>
     <div id="patchListBox" style="font-size:12.5px;line-height:1.9;color:#c8d8f0"></div>
@@ -15448,7 +15449,7 @@ try{ setTimeout(function(){ if(typeof pendCount==="function"&&pendCount()>0)lbFl
 (function(){
   /* ===== 图鉴数据 ===== */
   var CX_WEAPONS=[];
-  for(var w=1;w<=50;w++){
+  for(var w=1;w<=60;w++){
     var nm="Lv."+w, ic="🔫", tp="基础", dmg=10+w*2, spd="中速", bal="直线", sp="无";
     if(w<=5){ic="🔫";tp="起始枪";bal="直线单发";sp="初始武器"}
     else if(w<=10){ic="💥";tp="散射";bal="多向散射";sp="近距离爆发"}
@@ -15459,7 +15460,9 @@ try{ setTimeout(function(){ if(typeof pendCount==="function"&&pendCount()>0)lbFl
     else if(w<=35){ic="🌊";tp="波动";bal="波形弹道";sp="波浪前进"}
     else if(w<=40){ic="☄️";tp="重炮";bal="高伤重弹";sp="单发高伤"}
     else if(w<=45){ic="🌈";tp="光谱";bal="多色弹";sp="彩虹弹幕"}
-    else {ic="👑";tp="终极";bal="全屏弹幕";sp="满级火力"}
+    else if(w<=50){ic="👑";tp="终极";bal="全屏弹幕";sp="满级火力"}
+    else if(w<=55){ic="🔮";tp="超载";bal="复合弹链";sp="终阶结构与弹道强化"}
+    else {ic="🌌";tp="星域";bal="星域火力";sp="60级终极结构"}
     // 弹道主色（对应局内 mk 的 color）
     var col="#00f2ff";
     if(w<=5)col="#00f2ff";
@@ -16554,6 +16557,192 @@ function spawnBulletTrailFast(b,dt){
  while(b._acc>=1){b._acc-=1;var back=.12+Math.random()*.2,ci=Math.floor(Math.random()*lv.col);bulletParts.push(ptAlloc({x:b.x+(Math.random()-.5)*b.r*1.2,y:b.y+(Math.random()-.5)*b.r*1.2,vx:-b.vx*back+(Math.random()-.5)*90*lv.spd,vy:-b.vy*back+(Math.random()-.5)*90*lv.spd,t:0,life:tc.life*(.6+Math.random()*.5)*lv.life,size:b.r*(.24+Math.random()*.30)*(tc.size/2.2)*lv.size,color:ci===0?col2:(ci===1&&lv.col>2?col3:col),kind:'trail',shape:tc.shape,spin:tc.spin*.7*lv.spin,rot:Math.random()*6.283,grav:tc.grav*.5*lv.grav}));}
  if(lv.tail>=2){if(b._frag===undefined)b._frag=0;b._frag+=dt*(lv.tail*9);while(b._frag>=1){b._frag-=1;var fa=Math.atan2(b.vy,b.vx)+Math.PI+(Math.random()-.5)*1.1,fs=(60+Math.random()*120)*lv.spd;bulletParts.push(ptAlloc({x:b.x,y:b.y,vx:Math.cos(fa)*fs,vy:Math.sin(fa)*fs,t:0,life:.14+Math.random()*.18,size:b.r*.30*lv.size,color:col3,kind:'trail',shape:tc.shape,spin:tc.spin*1.6*lv.spin,rot:Math.random()*6.283,grav:.4}));}}
 }
+/* 新枪皮的三维结构扩展，在枪身生成后执行 */
+function w3SkinRebuild(P,ty,skin,L,T,skinId){
+ var pal=skin.pal||{},main=pal.main||'#8899aa',sub=pal.sub||'#445566',hi=pal.hi||'#ffffff',ene=pal.ene||'#00f2ff',dark=pal.dark||'#050812';
+ var len=(ty==='sniper'?58:ty==='rifle'?40:ty==='staff'?38:ty==='cannon'?36:ty==='gatling'?34:ty==='shotgun'?33:ty==='drone'?28:26)*(1+(L-1)*.004);
+ var h=(ty==='sniper'?2.6:ty==='rifle'?3.6:ty==='staff'?2:ty==='cannon'?6.6:ty==='gatling'?6.4:ty==='shotgun'?4.8:ty==='drone'?3.8:4.3)*(1+(L-1)*.004);
+ var tier=Math.min(5,Math.floor(L/10)),i,a,x,y;
+ if(skinId==='crimsonTide'){
+  /* 赤潮：装甲风箱、三片导流鳍、双侧推进喷口 */
+  w3Join(P,w3Prism(len*.12,0,h*.60,[[-len*.27,-h*.66],[len*.12,-h*.98],[len*.27,-h*.30],[len*.24,h*.55],[-len*.10,h*.88],[-len*.27,h*.30]],h*.27,main));
+  for(i=0;i<4;i++){x=len*(-.12+i*.13);w3Join(P,w3Prism(x,-h*.9,h*.68,[[-h*.48,0],[-h*.1,-h*1.20],[h*.40,-h*.72],[h*.46,0]],h*.20,i%2?hi:sub));}
+  for(i=0;i<3;i++){a=(i-1)*.55;w3Join(P,w3Cylinder(-len*.23,Math.sin(a)*h*.9,Math.cos(a)*h*.35,len*.16,h*.23,dark,'x',10));w3Join(P,w3Cylinder(-len*.32,Math.sin(a)*h*.9,Math.cos(a)*h*.35,h*.15,h*.24,ene,'x',10));}
+  w3Join(P,w3Cylinder(len*.10,0,h*.92,h*.16,h*.58,ene,'x',14));
+ }else if(skinId==='glacierWolf'){
+  /* 冰狼：狼首包覆枪口、棱镜肩甲、尾部冰晶推进器 */
+  w3Join(P,w3Prism(len*.66,0,h*.35,[[-h*.5,-h*.8],[h*1.4,-h*.60],[h*2.2,0],[h*1.25,h*.75],[-h*.5,h*.65]],h*.72,main));
+  w3Join(P,w3Prism(len*.60,-h*.74,h*.35,[[0,0],[-h*.45,-h*1.6],[h*.30,-h*.8],[h*.55,0]],h*.32,hi));
+  w3Join(P,w3Prism(len*.72,h*.67,h*.40,[[0,0],[h*.35,h*.75],[h*.8,h*.35]],h*.32,hi));
+  w3Join(P,w3Sphere(len*.86,-h*.24,h*.77,h*.21,ene,10));
+  for(i=0;i<4;i++){x=len*(-.22+i*.14);w3Join(P,w3Prism(x,-h*.55,h*.30,[[-h*.35,0],[0,-h*(1.0+i*.22)],[h*.40,0],[0,h*.35]],h*.24,i%2?hi:main));}
+  w3Join(P,w3Prism(-len*.26,0,0,[[0,-h*.50],[-len*.20,-h*.95],[-len*.12,0],[-len*.22,h*.70],[0,h*.45]],h*.50,main));
+ }else if(skinId==='jadeSerpent'){
+  /* 翠鳞：蛇首瞄准具、层叠玉鳞、分叉信子弹口 */
+  for(i=0;i<11;i++){a=i*.82+T*.08;x=len*(-.20+i*.063);w3Join(P,w3Prism(x,Math.cos(a)*h*.70,Math.sin(a)*h*.55,[[-h*.40,-h*.22],[0,-h*.75],[h*.45,-h*.12],[0,h*.35]],h*.18,i%3===0?hi:main));}
+  w3Join(P,w3Prism(len*.15,-h*1.45,0,[[-h*.9,h*.3],[0,-h*.45],[h*1.3,-h*.15],[h*1.8,h*.35],[0,h*.8]],h*.65,main));
+  w3Join(P,w3Sphere(len*.22,-h*1.40,h*.40,h*.20,ene,10));
+  w3Join(P,w3Prism(len*.85,0,0,[[-h*.3,-h*.30],[h*1.0,-h*.15],[h*1.65,-h*.8],[h*1.30,0],[h*1.7,h*.65],[h*.85,h*.18],[-h*.3,h*.3]],h*.40,sub));
+  w3Join(P,w3Cylinder(len*.74,0,0,h*.30,h*.60,ene,'x',12));
+ }else if(skinId==='voidHerald'){
+  /* 虚空：双环引力井、浮游破碎翼片、外挑冠刺 */
+  w3Join(P,w3Cylinder(len*.15,0,0,h*.34,h*1.35,dark,'x',16));
+  w3Join(P,w3Sphere(len*.15,0,h*.2,h*.63,ene,14));
+  for(i=0;i<2;i++){a=T*.45+i*1.57;w3Join(P,w3Cylinder(len*.15+Math.cos(a)*h*.2,Math.sin(a)*h*.2,h*.15,h*.12,h*(1.55+i*.36),i?hi:ene,'x',18));}
+  for(i=0;i<6;i++){a=i*1.047+T*.12;x=len*.15+Math.cos(a)*h*2.05;y=Math.sin(a)*h*1.9;w3Join(P,w3Prism(x,y,Math.cos(a)*h*.35,[[-h*.20,-h*.12],[h*.45,-h*.35],[h*.75,0],[-h*.10,h*.48]],h*.12,i%2?sub:main));}
+  for(i=0;i<3;i++){x=len*(-.08+i*.10);w3Join(P,w3Prism(x,-h*1.05,0,[[-h*.28,0],[0,-h*(1.25+i*.35)],[h*.38,-h*.4],[h*.28,h*.1]],h*.24,hi));}
+ }else if(skinId==='rocketDream'){
+  /* 星舰：真实舷窗、后掠三角翼、双引擎尾焰 */
+  w3Join(P,w3Prism(len*.55,0,h*.42,[[-len*.16,-h*.48],[len*.18,0],[-len*.16,h*.48]],h*.32,main));
+  w3Join(P,w3Cylinder(len*.02,-h*.35,h*.62,h*.48,h*.43,hi,'z',12));
+  w3Join(P,w3Cylinder(len*.02,-h*.35,h*.72,h*.12,h*.32,ene,'z',12));
+  for(i=-1;i<=1;i+=2){w3Join(P,w3Cylinder(-len*.24,i*h*.58,0,len*.16,h*.30,dark,'x',10));w3Join(P,w3Cylinder(-len*.33,i*h*.58,0,h*.15,h*.24,ene,'x',10));}
+ }else if(skinId==='pinkHeart'){
+  /* 粉心：心形挂架、蝴蝶结领结与弹匣护套 */
+  for(i=-1;i<=1;i+=2){w3Join(P,w3Sphere(len*.03+i*h*.25,-h*1.12,h*.48,h*.38,main,10));w3Join(P,w3Prism(len*.03,-h*1.05,h*.46,[[-h*.38,-h*.08],[0,h*.65],[h*.38,-h*.08]],h*.22,main));}
+  w3Join(P,w3Sphere(len*.03,-h*1.08,h*.67,h*.13,hi,8));
+  w3Join(P,w3Prism(len*.10,h*.92,0,[[-h*.52,-h*.18],[h*.52,-h*.18],[h*.45,h*1.75],[-h*.45,h*1.75]],h*.72,main));
+  w3Join(P,w3Sphere(len*.10,h*1.0,h*.42,h*.25,ene,10));
+ }else if(skinId==='voidPavilion'){
+  /* 无垠阁：飞碟环架、扫描栅格、窄翼稳定器 */
+  w3Join(P,w3Cylinder(len*.18,0,0,h*.20,h*1.40,sub,'x',18));
+  w3Join(P,w3Cylinder(len*.18,0,0,h*.075,h*1.52,ene,'x',18));
+  for(i=0;i<5;i++)w3Join(P,w3Box(len*(-.04+i*.085),-h*.50,h*.65,h*.16,h*.65,h*.10,i%2?hi:ene,.03));
+  for(i=-1;i<=1;i+=2)w3Join(P,w3Prism(-len*.14,i*h*.64,0,[[-len*.15,0],[len*.12,i*h*.30],[len*.18,0],[-len*.05,-i*h*.22]],h*.25,main));
+ }
+ return P;
+}
+/* 为未实现的皮肤补齐配置，不再显示无效参数 */
+SKIN_DEF.crimsonTide.dyn='flow';SKIN_DEF.glacierWolf.dyn='pulse';SKIN_DEF.jadeSerpent.dyn='flow';SKIN_DEF.voidHerald.dyn='flow';
+SKIN_DEF.crimsonTide.trail='flame';SKIN_DEF.jadeSerpent.trail='voidflame';SKIN_DEF.voidHerald.trail='voidflame';
+SKIN_DEF.crimsonTide.floaters=['ember','spark'];SKIN_DEF.glacierWolf.floaters=['crystal'];SKIN_DEF.jadeSerpent.floaters=['crystal','spark'];SKIN_DEF.voidHerald.floaters=['shard','rune'];
+/* v12.9 已完成内容补齐：角色换装、音频控制、猎杀预警、武器羁绊 */
+var ROLE_SKIN_BY_ID={
+ rk_steel:{c:'#c8d0dc',a:'#00f2ff',kind:'steel'},rk_titan:{c:'#7485a8',a:'#64a8ff',kind:'titan'},rk_flame:{c:'#a82c32',a:'#ffb43c',kind:'flame'},
+ rk_school:{c:'#edf4ff',a:'#6588d8',kind:'school'},rk_star:{c:'#b17aff',a:'#ff83d7',kind:'star'},rk_angel:{c:'#fff9e6',a:'#ffe67d',kind:'angel'},
+ rk_gi:{c:'#d6d2c6',a:'#df3e3e',kind:'gi'},rk_oni:{c:'#4b2428',a:'#ff5b46',kind:'oni'},rk_rust:{c:'#5e696b',a:'#ef8d47',kind:'rust'},
+ rk_neon:{c:'#1b2455',a:'#00f2ff',kind:'neon'},rk_shogun:{c:'#171b2c',a:'#ffd257',kind:'shogun'},rk_maid:{c:'#eef8ff',a:'#65b8eb',kind:'maid'},
+ rk_abyss:{c:'#1e3551',a:'#9a62e9',kind:'abyss'},rk_levi:{c:'#164f75',a:'#8ff5ff',kind:'levi'}
+};
+function roleSkinNow(){
+ var h=HERO||1,list=ROLE_SKIN_DEF[h]||[],id=currentRoleSkin;
+ if(!id&&list.length)id=list[0].id;
+ return ROLE_SKIN_BY_ID[id]||null;
+}
+var _roleGearCache={};
+function roleGearFrame(sk){
+ if(!sk)return null;
+ var fi=Math.floor(Date.now()/125)%4,key=sk.kind+'|'+fi;
+ if(_roleGearCache[key])return _roleGearCache[key];
+ var cv=document.createElement('canvas');cv.width=180;cv.height=150;var c=cv.getContext('2d');
+ c.translate(90,78);c.lineJoin='round';c.lineCap='round';
+ function path(points,color,w){c.fillStyle=color;c.strokeStyle='#10152b';c.lineWidth=w||2;c.beginPath();for(var i=0;i<points.length;i++){if(i)c.lineTo(points[i][0],points[i][1]);else c.moveTo(points[i][0],points[i][1]);}c.closePath();c.fill();c.stroke();}
+ function line(points,color,w){c.strokeStyle=color;c.lineWidth=w;c.beginPath();for(var i=0;i<points.length;i++){if(i)c.lineTo(points[i][0],points[i][1]);else c.moveTo(points[i][0],points[i][1]);}c.stroke();}
+ if(sk.kind==='titan'){
+  path([[-33,-17],[-18,-30],[-10,-18],[-12,-3],[-34,1]],sk.c,3);path([[12,-18],[24,-28],[36,-12],[31,2],[12,-4]],sk.c,3);
+  line([[-30,-15],[-19,-21]],sk.a,3);line([[17,-18],[29,-12]],sk.a,3);
+ }else if(sk.kind==='flame'){
+  path([[-30,20],[-42,-5],[-27,-33],[-20,-48],[-18,-26],[24,-27],[41,20],[13,33]],sk.c,3);
+  for(var i=0;i<3;i++)path([[-18+i*16,-34],[-12+i*16,-58-(i%2)*8],[-3+i*16,-36]],sk.a,1);
+  line([[-20,-25],[20,-25]],sk.a,4);
+ }else if(sk.kind==='angel'){
+  for(var s=-1;s<=1;s+=2){c.save();c.scale(s,1);path([[12,-20],[38,-42],[51,-39],[42,-24],[58,-23],[43,-9],[55,-3],[20,1]],sk.c,2);line([[20,-18],[44,-32]],sk.a,2);line([[22,-10],[46,-20]],sk.a,2);c.restore();}
+  c.strokeStyle=sk.a;c.lineWidth=3;c.beginPath();c.ellipse(0,-62,18,5,0,0,6.283);c.stroke();
+ }else if(sk.kind==='star'){
+  c.save();c.rotate(fi*.07);for(var j=0;j<2;j++){var sx=j?27:-26;c.fillStyle=sk.a;c.beginPath();for(var k=0;k<10;k++){var a=-1.57+k*.628,r=k%2?3:7,x=sx+Math.cos(a)*r,y=-48+Math.sin(a)*r;if(k)c.lineTo(x,y);else c.moveTo(x,y);}c.closePath();c.fill();}c.restore();
+  path([[-22,6],[-30,32],[-15,27],[0,35],[15,27],[30,32],[22,6]],sk.c,2);line([[-24,24],[0,30],[24,24]],sk.a,3);
+ }else if(sk.kind==='oni'){
+  path([[-18,-54],[-23,-70],[-9,-61],[9,-61],[23,-70],[18,-53],[14,-34],[0,-29],[-14,-34]],sk.c,3);
+  path([[-17,-51],[-6,-48],[-10,-42]],sk.a,1);path([[17,-51],[6,-48],[10,-42]],sk.a,1);line([[-6,-34],[0,-38],[6,-34]],sk.a,2);
+ }else if(sk.kind==='shogun'){
+  path([[-24,-54],[-15,-63],[0,-67],[15,-63],[24,-54],[20,-43],[-20,-43]],sk.c,3);
+  path([[-24,-53],[-39,-60],[-31,-44]],sk.a,1);path([[24,-53],[39,-60],[31,-44]],sk.a,1);
+  path([[-34,-18],[-16,-28],[-9,-9],[-30,4]],sk.c,2);path([[34,-18],[16,-28],[9,-9],[30,4]],sk.c,2);
+  line([[-28,-18],[-18,-21]],sk.a,3);line([[28,-18],[18,-21]],sk.a,3);
+ }else if(sk.kind==='levi'){
+  path([[-15,-32],[-43,-42],[-55,-28],[-42,-6],[-23,6]],sk.c,2);path([[15,-32],[43,-42],[55,-28],[42,-6],[23,6]],sk.c,2);
+  line([[-45,-27],[-29,-24]],sk.a,3);line([[45,-27],[29,-24]],sk.a,3);
+  for(var n=0;n<3;n++)path([[-14+n*14,-58],[-9+n*14,-73],[-3+n*14,-58]],sk.a,1);
+ }else if(sk.kind==='abyss'){
+  path([[-25,23],[-32,-8],[-22,-40],[0,-53],[22,-40],[32,-8],[25,23],[14,8],[-14,8]],sk.c,2);
+  line([[-18,-39],[0,-46],[18,-39]],sk.a,3);line([[-23,-21],[-12,-26]],sk.a,2);line([[23,-21],[12,-26]],sk.a,2);
+ }else if(sk.kind==='neon'){
+  line([[-26,-26],[-42,7],[-37,35]],sk.a,4);line([[-21,-27],[-35,7],[-30,33]],'#d8ffff',1);
+  path([[-25,-29],[-18,-36],[-9,-27],[-17,-20]],sk.c,2);line([[-21,-29],[-14,-26]],sk.a,2);
+ }
+ var out={cv:cv};_roleGearCache[key]=out;return out;
+}
+function drawRoleGear129(x,y,scale,facing){
+ var sk=roleSkinNow();if(!sk||['steel','school','gi','rust','maid'].indexOf(sk.kind)>=0)return;
+ var g=roleGearFrame(sk);ctx.save();ctx.translate(x,y);ctx.scale(facing*scale,scale);ctx.drawImage(g.cv,-90,-78);ctx.restore();
+}
+var _drawHero129=drawHero;
+drawHero=function(x,y,scale,facing,frame,onGround,vx){_drawHero129(x,y,scale,facing,frame,onGround,vx);drawRoleGear129(x,y,scale,facing);};
+/* 配置与 HERO 的 1~5 编号统一 */
+ROLE_SKIN_DEF[1]=ROLE_SKIN_DEF[0];ROLE_SKIN_DEF[2]=[{id:'rk_school',name:'水手服',rar:'white',desc:'校园日常',attr:[{k:'spd',v:3}]},{id:'rk_star',name:'星光偶像',rar:'blue',desc:'舞台应援',attr:[{k:'coin',v:12},{k:'spd',v:5}]},{id:'rk_angel',name:'天使圣咏',rar:'red',desc:'羽翼与圣光',attr:[{k:'luck',v:26},{k:'coin',v:24},{k:'crit',v:12},{k:'rate',v:10},{k:'spd',v:9}]}];ROLE_SKIN_DEF[3]=[{id:'rk_gi',name:'道服',rar:'white',desc:'训练日',attr:[{k:'dmg',v:3}]},{id:'rk_oni',name:'鬼面武者',rar:'purple',desc:'赤鬼面具',attr:[{k:'dmg',v:14},{k:'crit',v:10},{k:'hp',v:8}]}];ROLE_SKIN_DEF[4]=[{id:'rk_rust',name:'锈蚀装甲',rar:'white',desc:'旧战场遗留',attr:[{k:'rate',v:3}]},{id:'rk_neon',name:'霓虹刃',rar:'purple',desc:'等离子刃',attr:[{k:'rate',v:16},{k:'dmg',v:12},{k:'pie',v:10}]},{id:'rk_shogun',name:'电子幕府',rar:'gold',desc:'将军级义体',attr:[{k:'rate',v:24},{k:'dmg',v:20},{k:'crit',v:10},{k:'pie',v:14}]}];ROLE_SKIN_DEF[5]=[{id:'rk_maid',name:'鲸娘女仆',rar:'white',desc:'深海执事',attr:[{k:'coin',v:3}]},{id:'rk_abyss',name:'深渊执事',rar:'purple',desc:'深潜装甲',attr:[{k:'coin',v:18},{k:'hp',v:12},{k:'luck',v:10}]},{id:'rk_levi',name:'利维坦',rar:'red',desc:'巨鲸之魂',attr:[{k:'hp',v:40},{k:'coin',v:30},{k:'luck',v:20},{k:'dmg',v:15},{k:'rate',v:10}]}];
+/* 三轨合成音乐：霓虹夜行、熔核脉冲、深空回响 */
+var bgmTrack=0,bgmVol=70,sfxVol=80;
+try{var av=JSON.parse(localStorage.getItem('njs_audio_v129')||'{}');if(typeof av.track==='number')bgmTrack=Math.max(0,Math.min(2,av.track));if(typeof av.music==='number')bgmVol=av.music;if(typeof av.sfx==='number')sfxVol=av.sfx;}catch(e){}
+function saveAudio129(){try{localStorage.setItem('njs_audio_v129',JSON.stringify({track:bgmTrack,music:bgmVol,sfx:sfxVol}));}catch(e){}}
+function applyAudio129(){if(!audio)return;initAudioBus();if(_musicBus)_musicBus.gain.setTargetAtTime(.34*bgmVol/100,audio.currentTime,.03);if(_sfxBus)_sfxBus.gain.setTargetAtTime(.62*sfxVol/100,audio.currentTime,.03);}
+bgmTickNew=function(){
+ if(!audio||!musicOn)return;initAudioBus();var now=audio.currentTime;if(_bgmCtxT<now)_bgmCtxT=now+.04;
+ var scales=[[45,48,52,55,57,60,64,67],[40,43,47,50,52,55,59,62],[38,41,45,48,50,53,57,60]];
+ var melody=[[0,3,2,4,3,1,2,5,4,2,3,6,5,3,1,2],[0,0,2,3,4,3,2,1,0,2,4,5,4,2,1,0],[0,2,4,6,5,4,2,1,0,3,5,7,6,4,2,1]];
+ var sc=scales[bgmTrack],beat=bgmTrack===1?.105:bgmTrack===2?.14:.12;
+ while(_bgmCtxT<now+.12){
+  var st=_bgmStep%16,bar=Math.floor(_bgmStep/16),root=(bar+bgmTrack)%4;
+  if(st%4===0)_bgmKick(_bgmCtxT);
+  if(st%2===1)_bgmHat(_bgmCtxT,bgmTrack===1?.026:.018);
+  if(st%4===2)_bgmVoice(_mtf(sc[root]-12),_bgmCtxT,beat*3,.065,'triangle',650);
+  if(st===0){var base=sc[root];_bgmVoice(_mtf(base),_bgmCtxT,beat*12,.018,'sine',1900);_bgmVoice(_mtf(base+7),_bgmCtxT,beat*12,.015,'sine',2100);}
+  var mi=melody[bgmTrack][st];
+  if((bgmTrack===0&&st%2===0)||(bgmTrack===1&&st%4!==3)||(bgmTrack===2&&(st===0||st===3||st===6||st===10||st===13))){
+   _bgmVoice(_mtf(sc[mi]+12),_bgmCtxT,beat*(bgmTrack===2?2.8:1.6),bgmTrack===2?.022:.027,bgmTrack===1?'triangle':'sine',2600);
+  }
+  _bgmCtxT+=beat;_bgmStep++;
+ }
+};
+function audioControl129(){
+ var p=$('pauseScreen');if(!p)return;var old=$('audio129');if(old)old.remove();var d=document.createElement('div');d.id='audio129';d.style.cssText='width:min(340px,88vw);margin:14px 0;padding:12px 16px;border:1px solid rgba(0,242,255,.25);border-radius:15px;background:rgba(9,13,36,.86);pointer-events:auto;text-align:left';
+ d.innerHTML='<div style="color:#9beeff;font-size:13px;margin-bottom:8px">音乐与音效</div><div style="font-size:11px;color:#c6d2ff">配乐：<b id="bgmName129"></b> <button id="bgmNext129" style="float:right;padding:3px 10px;background:#18264c;color:#7feaff;border:1px solid #39759b;border-radius:10px">切换</button></div><label style="font-size:11px;color:#c6d2ff">音乐 <span id="mv129"></span><input id="musicVol129" type="range" min="0" max="100" style="width:100%"></label><label style="font-size:11px;color:#c6d2ff">音效 <span id="sv129"></span><input id="sfxVol129" type="range" min="0" max="100" style="width:100%"></label>';
+ var cont=p.querySelector('.btn-cont');if(cont)p.insertBefore(d,cont);else p.appendChild(d);
+ var names=['霓虹夜行','熔核脉冲','深空回响'];
+ function sync(){$('bgmName129').textContent=names[bgmTrack];$('musicVol129').value=bgmVol;$('sfxVol129').value=sfxVol;$('mv129').textContent=bgmVol+'%';$('sv129').textContent=sfxVol+'%';}sync();
+ $('bgmNext129').onclick=function(){bgmTrack=(bgmTrack+1)%3;startBgm();sync();saveAudio129();};
+ $('musicVol129').oninput=function(){bgmVol=+this.value;applyAudio129();sync();saveAudio129();};
+ $('sfxVol129').oninput=function(){sfxVol=+this.value;applyAudio129();sync();saveAudio129();};
+}
+var _togglePause129=togglePause;togglePause=function(){_togglePause129();if(gameState==='paused')audioControl129();applyAudio129();};
+/* 猎杀预警：提前告知下一批精英；Boss 分段提示由现有血条和敌人逻辑继续负责 */
+var _huntUpdate129=huntUpdate,huntWarning=0;
+huntUpdate=function(dt){
+ if(!hunt&&distance>=huntNext-70&&distance<huntNext&&huntWarning!==huntNext){huntWarning=huntNext;showToast('⚠ 猎杀信号接近：精英小队即将出现');world.texts.push({x:player.x,y:player.y-110,text:'猎杀遭遇即将抵达',life:2.2,vy:-12});}
+ _huntUpdate129(dt);
+};
+/* 每把武器都有独立羁绊：8 连杀触发，沿用原击杀与特效系统 */
+var synergyStep=[0,0,0,0,0,0,0,0],synergyNames=['校准矩阵','磁轨过载','贯星标记','破片风暴','轮转炉心','法术回响','震荡装填','蜂群链接'];
+var _killEnemy129=killEnemy;
+killEnemy=function(e,idx){
+ var ty=gunType||0,n=(synergyStep[ty]||0)+1;synergyStep[ty]=n;
+ _killEnemy129(e,idx);
+ if(n%8===0&&gameState==='playing'){
+  var col=WM_COLS[ty]||'#00f2ff';world.texts.push({x:e.x,y:e.y-80,text:synergyNames[ty]+'·羁绊触发',life:1.7,vy:-35});wmFx('ring',e.x,e.y,col,{life:.7,r:110});
+  if(ty===0){player.en=Math.min(player.maxEn,player.en+30);}
+  else if(ty===1){rageTimer=Math.max(rageTimer,2.5);}
+  else if(ty===2){player.shield=Math.max(player.shield,1);}
+  else if(ty===3){coinCount+=3;}
+  else if(ty===4){combo+=3;comboT=Math.max(comboT,4);}
+  else if(ty===5){player.hp=Math.min(player.maxHp,player.hp+12);player.en=Math.min(player.maxEn,player.en+15);}
+  else if(ty===6){for(var i=0;i<world.enemies.length;i++){var q=world.enemies[i];if(q.hp>0&&Math.abs(q.x-e.x)<160)q.hp-=24+gunLevel;}}
+  else if(ty===7){skillCd=Math.max(0,skillCd-3);}
+  coinHud();
+ }
+};
+/* 公告 */
+function patchV129(){var box=$('patchListBox');if(!box)return;box.innerHTML='';var items=['🔫 武器图鉴补齐至 Lv.60，新增终阶武装分类','👤 角色皮肤局内真实换装，修复角色编号与属性错位','💎 19 款枪皮三维结构回归，继续使用武器合成缓存','🎵 三首配乐可切换，音乐与音效独立调节并保存','⚠ 猎杀遭遇增加提前预警','⚔ 八类武器加入独立连杀羁绊','⚡ 保留 v12.8 性能修复与完整枪口特效'];for(var i=0;i<items.length;i++){var d=document.createElement('div');d.style.cssText='padding:7px 0;border-bottom:1px solid rgba(120,150,255,.10);font-size:12px;color:#dce5ff';d.textContent=items[i];box.appendChild(d);}}
+function closePatchNoteV129(){var d=$('patchNote');if(d){d.style.display='none';d.style.pointerEvents='none';}try{localStorage.setItem('njs_patch','v12.9');}catch(e){}}
+closePatchNote=closePatchNoteV129;patchV129();applyAudio129();
 </script>
 </body>
 </html>
