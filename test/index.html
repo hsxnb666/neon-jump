@@ -173,7 +173,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030f;font-family:
     <button onclick="openCodex(0)" style="padding:7px 22px;border-radius:18px;background:rgba(176,38,255,.1);border:1.5px solid rgba(176,38,255,.5);color:#c08bff;font-size:12px;cursor:pointer">📚 图鉴</button>
     <button onclick="openAttrPanel()" style="padding:7px 22px;border-radius:18px;background:rgba(61,255,122,.1);border:1.5px solid rgba(61,255,122,.5);color:#7dffa0;font-size:12px;cursor:pointer">⚡ 属性</button>
   </div>
-  <div id="verTag" style="text-align:center;font-size:10px;color:#3a4568;margin-top:6px;letter-spacing:1px">正式版 v12.6</div>
+  <div id="verTag" style="text-align:center;font-size:10px;color:#3a4568;margin-top:6px;letter-spacing:1px">正式版 v12.8</div>
   
   <div style="margin-top:10px;text-align:center">
     <div style="font-size:11px;color:#6a7fb8;margin-bottom:6px">选择角色</div>
@@ -14935,7 +14935,7 @@ try{ setTimeout(function(){ if(typeof pendCount==="function"&&pendCount()>0)lbFl
       <button onclick="closePatchNote()" style="position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(13,17,38,.7);border:1.5px solid rgba(0,242,255,.5);color:#7fdcff;font-size:18px;line-height:1;cursor:pointer;pointer-events:auto;box-shadow:0 0 10px rgba(0,242,255,.25);padding:0">✕</button>
     </div>
     <div id="patchDate" style="text-align:center;margin-bottom:12px">
-    <div style="font-size:13px;font-weight:600;color:#9fb8e8;letter-spacing:1px">正式版 v12.6</div>
+    <div style="font-size:13px;font-weight:600;color:#9fb8e8;letter-spacing:1px">正式版 v12.8</div>
     <div id="patchDateText" style="font-size:10px;color:#5a6f9e;margin-top:3px;letter-spacing:1px">更新于 2026 年 10 月 30 日 23:38</div>
   </div>
     <div id="patchListBox" style="font-size:12.5px;line-height:1.9;color:#c8d8f0"></div>
@@ -16512,6 +16512,48 @@ function openAttrPanelV126(){loadEquip();_attrApplied=totalAttr();var a=_attrApp
 function closePatchNoteV126(){var d=$('patchNote');if(d){d.style.display='none';d.style.pointerEvents='none';}try{localStorage.setItem('njs_patch','v12.6');}catch(e){}}
 function patchV126(){var box=$('patchListBox');if(!box)return;box.innerHTML='';var items=['🔫 枪皮图鉴改为完整适配：缩略图与详情显示整把武器，不再放大裁切','⚔ 主跑酷加入猎杀遭遇：盾卫、治疗与猎犬组成精英小队，清空获得升级能量、回血与金币','⚡ 攻速词条现在真实缩短射击冷却；穿透词条每20%增加一个穿透目标','🍀 运气词条真实提高猎杀事件金币掉落','👾 十种实体新怪加入主跑酷，不再使用几何线框图标','🕹 修复触点丢失导致的自动前进/后退；失焦会清空全部输入','📢 更新公告版本同步，关闭后记录当前版本'];for(var i=0;i<items.length;i++){var d=document.createElement('div');d.style.cssText='padding:7px 0;border-bottom:1px solid rgba(120,160,220,.1)';d.textContent=items[i];box.appendChild(d);}var dt=$('patchDateText');if(dt)dt.textContent='更新于 2026 年 11 月 7 日 · v12.6';try{if(localStorage.getItem('njs_patch')!=='v12.6')openPatchNote();}catch(e){}}
 window.openAttrPanel=openAttrPanelV126;closePatchNote=closePatchNoteV126;patchV126();
+/* 局内武器合成缓存：2D主体与3D皮肤只画一次 */
+var _gunComposite={};
+function gunComposite(ty,L,sk,T){
+ var frame=Math.floor(T*6)%6,key=ty+'|'+sk+'|'+L+'|'+frame,hit=_gunComposite[key];if(hit)return hit;
+ var fr=w3GetFrame(WEP_TYPES[ty],sk,L,T,'game');
+ var cv=document.createElement('canvas');cv.width=340;cv.height=210;
+ var c=cv.getContext('2d'),old=ctx;ctx=c;
+ var info;
+ try{info=wepDraw(ty,L,c,{t:T});}catch(e){info=wepInfo(ty,L);info.muzzleX=info.len;info.muzzleY=ty===5?-11:0;}
+ if(ty!==5&&ty!==7&&fr&&fr.coreBB&&fr.allBB){
+  var cb=fr.coreBB,ab=fr.allBB,extW=(ab[1]-ab[0])-(cb[1]-cb[0]);
+  if(extW>2){var sc=(fr.len||44)/((cb[1]-cb[0])||44);c.save();c.translate(170,105);c.globalAlpha=.82;c.drawImage(fr.canvas,-fr.grip[0]*sc,-fr.grip[1]*sc,fr.canvas.width*sc,fr.canvas.height*sc);c.restore();}
+ }
+ ctx=old;var out={cv:cv,ox:170,oy:105,info:info};_gunComposite[key]=out;
+ var keys=Object.keys(_gunComposite);if(keys.length>24)delete _gunComposite[keys[0]];
+ return out;
+}
+function drawGunFast(){
+ var ty=gunType||0,L=gunLevel||1,sk=currentSkin||'basicWhite',T=Date.now()/1000;
+ var rec=player&&player.muzzle>0?-Math.min(3.2,player.muzzle*26):0;
+ var g=gunComposite(ty,L,sk,T);ctx.drawImage(g.cv,-g.ox,-g.oy);
+ var info2=g.info,wp=info2.pal,skin=SKIN_DEF[sk]||SKIN_DEF.basicWhite;
+ _gunLenPx=info2.len||44;_gunHalfH=6;_gunMuzzleY=info2.muzzleY||0;
+ var mx=rec+info2.muzzleX;
+ var pal={main:wp.m||wp.main||'#888',sub:wp.s||wp.sub||'#444',hi:wp.h||wp.hi||'#fff',ene:wp.e||wp.ene||'#00f2ff',dark:wp.d||wp.dark||'#050812'};
+ if(player&&player.muzzle>0){
+  var mf=Math.max(0,player.muzzle/.09),mz=skin.muzzle||'plain';
+  if(ty===5)mz='darkvortex';else if(ty===2)mz='frostburst';else if(ty===6)mz='dragonbreath';else if(ty===4)mz='pulse';
+  ctx.save();ctx.translate(mx,_gunMuzzleY);drawMuzzleFx(mz,0,0,0,pal,1-mf);ctx.restore();
+ }
+}
+function spawnBulletTrailFast(b,dt){
+ var tc=partCfgOf(b.fx||'plain'),lv=lvTierCfg(b.lv===undefined?gunLevel:b.lv);
+ var rate=Math.round((b.r>=8?22:12)*(tc.n/10)*lv.n)*(1-_PERF_LV*.3);
+ if(_PERF_LV>=2)rate*=.65;
+ var cap=48;
+ if(world.bullets.length>cap){var idx=world.bullets.indexOf(b);if(idx<0||idx%Math.ceil(world.bullets.length/cap)!==0)return;rate*=cap/world.bullets.length;}
+ if(b._acc===undefined)b._acc=0;b._acc+=rate*dt;
+ var col=pcNorm((b.fxPal&&b.fxPal.ene)||b.color||'#00f2ff'),col2=pcNorm((b.fxPal&&b.fxPal.main)||b.color||'#ffffff'),col3=pcNorm((b.fxPal&&b.fxPal.hi)||'#ffffff');
+ while(b._acc>=1){b._acc-=1;var back=.12+Math.random()*.2,ci=Math.floor(Math.random()*lv.col);bulletParts.push(ptAlloc({x:b.x+(Math.random()-.5)*b.r*1.2,y:b.y+(Math.random()-.5)*b.r*1.2,vx:-b.vx*back+(Math.random()-.5)*90*lv.spd,vy:-b.vy*back+(Math.random()-.5)*90*lv.spd,t:0,life:tc.life*(.6+Math.random()*.5)*lv.life,size:b.r*(.24+Math.random()*.30)*(tc.size/2.2)*lv.size,color:ci===0?col2:(ci===1&&lv.col>2?col3:col),kind:'trail',shape:tc.shape,spin:tc.spin*.7*lv.spin,rot:Math.random()*6.283,grav:tc.grav*.5*lv.grav}));}
+ if(lv.tail>=2){if(b._frag===undefined)b._frag=0;b._frag+=dt*(lv.tail*9);while(b._frag>=1){b._frag-=1;var fa=Math.atan2(b.vy,b.vx)+Math.PI+(Math.random()-.5)*1.1,fs=(60+Math.random()*120)*lv.spd;bulletParts.push(ptAlloc({x:b.x,y:b.y,vx:Math.cos(fa)*fs,vy:Math.sin(fa)*fs,t:0,life:.14+Math.random()*.18,size:b.r*.30*lv.size,color:col3,kind:'trail',shape:tc.shape,spin:tc.spin*1.6*lv.spin,rot:Math.random()*6.283,grav:.4}));}}
+}
 </script>
 </body>
 </html>
