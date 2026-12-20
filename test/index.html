@@ -155,47 +155,54 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030f;font-family:
 <div id="ui">
 
 <div id="startScreen" class="panel">
-  <div class="logo">霓虹跃射</div>
-  <div class="tagline">NEON LEAP SHOOTER</div>
-
-    <div id="startNameBox">
-    <span style="color:#9fc6e8;font-size:13px">昵称</span>
-    <input id="startNameInput" maxlength="12" placeholder="输入昵称" style="padding:6px 14px;border-radius:16px;background:rgba(10,8,28,.85);border:1px solid rgba(0,242,255,.35);color:#e8f6ff;font-size:14px;text-align:center;outline:none;width:160px">
-  </div>
-<button class="btn btn-main" onclick="startGame(false)">开 始 游 戏</button>
-  <button class="btn btn-smart" onclick="startGame(true)">聪明人模式</button>
-  <div style="font-size:11px;color:#ffd166;margin-top:8px">主模式新增：精英猎杀遭遇 · 十种实体新怪 · 枪皮/角色皮肤图鉴</div>
-  <div style="display:flex;gap:8px;justify-content:center;margin:8px auto 0">
-    <button onclick="openPatchNote()" style="padding:7px 16px;border-radius:18px;background:rgba(0,242,255,.08);border:1.5px solid rgba(0,242,255,.5);color:#7fdcff;font-size:12px;cursor:pointer">📢 公告</button>
-    <button id="homeRankBtn" onclick="openHomeRank()" style="padding:7px 16px;border-radius:18px;background:rgba(255,200,0,.1);border:1.5px solid rgba(255,200,0,.5);color:#ffd54a;font-size:12px;cursor:pointer">🏆 排行榜</button>
-  </div>
-  <div style="display:flex;gap:8px;justify-content:center;margin:6px auto 0">
-    <button onclick="openCodex(0)" style="padding:7px 22px;border-radius:18px;background:rgba(176,38,255,.1);border:1.5px solid rgba(176,38,255,.5);color:#c08bff;font-size:12px;cursor:pointer">📚 图鉴</button>
-    <button onclick="openAttrPanel()" style="padding:7px 22px;border-radius:18px;background:rgba(61,255,122,.1);border:1.5px solid rgba(61,255,122,.5);color:#7dffa0;font-size:12px;cursor:pointer">⚡ 属性</button>
-  </div>
-  <div id="verTag" style="text-align:center;font-size:10px;color:#3a4568;margin-top:6px;letter-spacing:1px">正式版 v13.0</div>
-  
-  <div style="margin-top:10px;text-align:center">
-    <div style="font-size:11px;color:#6a7fb8;margin-bottom:6px">选择角色</div>
-    <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:0 8px">
-      <button data-hero-btn="1" onclick="setHero(1)" style="padding:6px 12px;border-radius:14px;font-size:11px;background:rgba(0,242,255,.2);border:1px solid #00f2ff;color:#00f2ff;cursor:pointer">🤖 机甲战士</button>
-      <button data-hero-btn="2" onclick="setHero(2)" style="padding:6px 12px;border-radius:14px;font-size:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,120,220,.3);color:#e08fd8;cursor:pointer">🌸 二次元少女</button>
-      <button data-hero-btn="3" onclick="setHero(3)" style="padding:6px 12px;border-radius:14px;font-size:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,160,80,.3);color:#e0b080;cursor:pointer">🥊 写实格斗家</button>
-      <button data-hero-btn="4" onclick="setHero(4)" style="padding:6px 12px;border-radius:14px;font-size:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,64,192,.3);color:#e08fc8;cursor:pointer">⚔️ 赛博武士</button>
-      <button data-hero-btn="5" onclick="setHero(5)" style="padding:6px 12px;border-radius:14px;font-size:11px;background:rgba(255,255,255,.06);border:1px solid rgba(90,160,255,.4);color:#8ab8f0;cursor:pointer">🐋 女仆鲸娘</button>
+  <div class="nk-home">
+    <div class="nk-brand">
+      <div class="nk-eyebrow">RUN · GUN · SURVIVE</div>
+      <div class="logo">霓虹<em>跃射</em></div>
+      <div class="tagline">NEON LEAP SHOOTER</div>
     </div>
-    <div id="heroTag" style="font-size:11px;color:#ffd54a;margin-top:6px">当前角色：机甲战士</div>
-  </div>
-  <div id="gunTypePicker" style="margin-top:8px;text-align:center"></div>
-  <button class="btn btn-cont" id="contBtn" onclick="continueGame()" style="display:none">继续上局</button>
 
-  <div class="feats">
-    <div class="feat f1"><i>🔫</i><div><b>60 级武器</b><s>每级独立枪型</s></div></div>
-    <div class="feat f2"><i>👾</i><div><b>10 种怪物</b><s>含 BOSS</s></div></div>
-    <div class="feat f3"><i>💰</i><div><b>金币狂暴</b><s>100 币 = 5 秒</s></div></div>
-    <div class="feat f4"><i>⚡</i><div><b>双技能</b><s>雷霆 + 护盾</s></div></div>
-    <div class="feat f5"><i>🪤</i><div><b>40 种陷阱</b><s>聪明人模式</s></div></div>
-    <div class="feat f6"><i>🏆</i><div><b>本机排行</b><s>挑战最高分</s></div></div>
+    <div class="nk-name nk-panel">
+      <label>昵称</label>
+      <input id="startNameInput" maxlength="12" placeholder="输入昵称">
+    </div>
+
+    <div class="nk-actions">
+      <button class="btn btn-main" onclick="startGame(false)">开始游戏<small>标准模式 · 猎杀遭遇</small></button>
+      <button class="btn btn-smart" onclick="startGame(true)">聪明人模式<small>更多陷阱 · 更高回报</small></button>
+      <button class="btn btn-cont" id="contBtn" onclick="continueGame()" style="display:none">继续上局<small>接着上次的成绩</small></button>
+    </div>
+
+    <div class="nk-tools">
+      <button class="nk-tool" onclick="openCodex(0)"><i>▦</i>图鉴</button>
+      <button class="nk-tool" onclick="openAttrPanel()"><i>≡</i>属性</button>
+      <button id="homeRankBtn" class="nk-tool" onclick="openHomeRank()"><i>▤</i>排行榜</button>
+      <button class="nk-tool" onclick="openPatchNote()"><i>✎</i>公告</button>
+    </div>
+
+    <div>
+      <div class="nk-sec"><h3>角色</h3><span id="heroTag">当前角色：机甲战士</span></div>
+      <div class="nk-strip" id="heroStrip">
+        <button data-hero-btn="1" onclick="setHero(1)"><b>机甲战士</b><s>重装 · 稳定</s></button>
+        <button data-hero-btn="2" onclick="setHero(2)"><b>二次元少女</b><s>轻快</s></button>
+        <button data-hero-btn="3" onclick="setHero(3)"><b>写实格斗家</b><s>近身</s></button>
+        <button data-hero-btn="4" onclick="setHero(4)"><b>赛博武士</b><s>迅捷</s></button>
+        <button data-hero-btn="5" onclick="setHero(5)"><b>女仆鲸娘</b><s>深海</s></button>
+      </div>
+    </div>
+
+    <div>
+      <div class="nk-sec"><h3>枪型</h3><span>等级随局内成长</span></div>
+      <div class="nk-strip" id="gunTypePicker"></div>
+    </div>
+
+    <div class="nk-stats">
+      <div class="nk-stat"><b>8</b><span>武器类型</span></div>
+      <div class="nk-stat"><b>60</b><span>武器等级</span></div>
+      <div class="nk-stat"><b>41</b><span>敌人种类</span></div>
+    </div>
+
+    <div id="verTag">正式版 v13.1</div>
   </div>
 </div>
 
@@ -214,10 +221,149 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030f;font-family:
 .rlDesc{font-size:11px;color:#8fb8d8;margin-top:2px}
 .rlCount{font-size:10px;color:#5a6f9e;margin-left:auto;flex-shrink:0}
 </style>
+<style>
+/* ============================================================
+   v13.1 界面重做：街机机台面板风格
+   墨蓝底 + 暖白主色 + 单一青色强调；切角面板；等宽数字
+   ============================================================ */
+:root{--ink:#070b16;--ink2:#0d1324;--ink3:#141c33;--line:rgba(160,190,255,.14);--line2:rgba(160,190,255,.28);
+--txt:#eef2ff;--txt2:#9aa7c7;--txt3:#5d6a8c;--acc:#35e6e0;--acc2:#ffb648;--hot:#ff4d6d}
+html,body{background:var(--ink);font-family:"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+/* ---------- 通用面板 ---------- */
+#startScreen,#overScreen,#pauseScreen,#reviveScreen{
+ background:
+  linear-gradient(180deg,rgba(7,11,22,.55),var(--ink) 46%),
+  repeating-linear-gradient(90deg,rgba(120,150,220,.045) 0 1px,transparent 1px 44px),
+  radial-gradient(120% 70% at 50% -10%,#1a2547 0%,var(--ink) 62%);
+}
+#startScreen::before,#startScreen::after{display:none}
+.nk-panel{background:linear-gradient(170deg,var(--ink3),var(--ink2) 60%);border:1px solid var(--line2);
+ box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 18px 40px -18px rgba(0,0,0,.9)}
+.nk-cut{clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+.nk-eyebrow{font-size:10px;letter-spacing:.34em;color:var(--txt3);text-transform:uppercase;font-weight:600}
+.nk-mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
+/* ---------- 标题 ---------- */
+.logo{font-size:clamp(38px,12vw,68px);font-weight:900;letter-spacing:.08em;color:var(--txt);
+ background:none;-webkit-background-clip:initial;background-clip:initial;filter:none;line-height:1.05;
+ margin:0;position:relative;padding-bottom:10px}
+.logo::after{content:"";position:absolute;left:2px;bottom:0;width:52px;height:3px;background:var(--acc)}
+.logo em{font-style:normal;color:var(--acc)}
+.tagline{color:var(--txt3);font-size:11px;letter-spacing:.32em;margin:12px 0 0;font-weight:600}
+/* ---------- 按钮：统一骨架 ---------- */
+.btn,.btn-main,.btn-smart,.btn-cont,.btn-ghost,.btn-revive{min-width:0;width:100%;max-width:300px;
+ padding:15px 22px;border-radius:4px;border:1px solid var(--line2);background:rgba(255,255,255,.03);
+ color:var(--txt);font-size:15px;font-weight:700;letter-spacing:.12em;text-align:left;position:relative;
+ box-shadow:none;margin:0;transition:transform .1s,background .15s,border-color .15s}
+.btn::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--txt3);transition:background .15s}
+.btn:active{transform:scale(.985);background:rgba(255,255,255,.08)}
+.btn-main{border-color:var(--acc);color:var(--ink);background:var(--acc)}
+.btn-main::before{background:var(--ink)}
+.btn-main small{display:block;font-size:10px;letter-spacing:.08em;color:rgba(7,11,22,.62);font-weight:600;margin-top:3px}
+.btn-smart{color:var(--txt)}
+.btn-smart::before{background:var(--hot)}
+.btn-smart small,.btn-cont small,.btn-ghost small{display:block;font-size:10px;letter-spacing:.08em;color:var(--txt3);font-weight:500;margin-top:3px}
+.btn-cont{color:var(--txt)}
+.btn-cont::before{background:var(--acc2)}
+.btn-ghost{color:var(--txt2)}
+.btn-revive{color:var(--ink);background:var(--acc);border-color:var(--acc)}
+.btn-revive::before{background:var(--ink)}
+/* ---------- 主页布局 ---------- */
+#startScreen{justify-content:flex-start;padding:0}
+.nk-home{width:100%;max-width:520px;margin:0 auto;padding:calc(22px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:18px}
+.nk-brand{padding-top:14px}
+.nk-name{display:flex;align-items:center;gap:12px;margin-top:16px;padding:12px 14px}
+.nk-name label{font-size:11px;letter-spacing:.2em;color:var(--txt3);font-weight:600;flex-shrink:0}
+#startNameInput{flex:1;min-width:0;padding:9px 12px;border-radius:3px;background:var(--ink);border:1px solid var(--line2);color:var(--txt);font-size:14px;text-align:left;outline:none;font-weight:600}
+#startNameInput:focus{border-color:var(--acc)}
+.nk-actions{display:flex;flex-direction:column;gap:10px}
+.nk-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.nk-tool{padding:11px 4px 9px;border-radius:4px;background:rgba(255,255,255,.03);border:1px solid var(--line);color:var(--txt2);font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;transition:background .15s,color .15s}
+.nk-tool i{font-style:normal;font-size:18px;line-height:1;filter:grayscale(.25)}
+.nk-tool:active{background:rgba(53,230,224,.1);color:var(--txt)}
+.nk-sec{display:flex;align-items:baseline;justify-content:space-between;padding:0 2px}
+.nk-sec h3{font-size:12px;letter-spacing:.22em;color:var(--txt2);font-weight:700;margin:0}
+.nk-sec span{font-size:10px;color:var(--txt3);letter-spacing:.08em}
+.nk-strip{display:flex;gap:8px;overflow-x:auto;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+.nk-strip::-webkit-scrollbar{display:none}
+.nk-strip button{flex:0 0 auto;padding:10px 14px;border-radius:4px;background:var(--ink2);border:1px solid var(--line);color:var(--txt2);font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap;transition:all .15s}
+.nk-strip button[data-hero-btn]{min-width:96px;text-align:left;padding:11px 12px}
+.nk-strip button[data-hero-btn] b{display:block;font-size:12px;color:var(--txt);font-weight:700}
+.nk-strip button[data-hero-btn] s{text-decoration:none;font-size:10px;color:var(--txt3)}
+.nk-strip button.on,.nk-strip button[style*="1px solid rgb(0, 242, 255)"]{background:rgba(53,230,224,.1);border-color:var(--acc);color:var(--acc)}
+.nk-strip button[data-hero-btn].on b{color:var(--acc)}
+#heroTag,#gunTypeTag{display:none}
+#verTag{text-align:left;font-size:10px;color:var(--txt3);letter-spacing:.18em;margin:0;padding:0 2px}
+.nk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nk-stat{padding:12px 12px 10px;border-radius:4px;background:rgba(255,255,255,.025);border:1px solid var(--line)}
+.nk-stat b{display:block;font-size:22px;font-weight:800;color:var(--txt);line-height:1;font-variant-numeric:tabular-nums}
+.nk-stat span{display:block;font-size:10px;color:var(--txt3);letter-spacing:.12em;margin-top:7px}
+.nk-foot{font-size:10px;color:var(--txt3);letter-spacing:.14em;text-align:center}
+/* ---------- 浮层通用（强化/暂停/复活/结算） ---------- */
+#rlPanel>div,#patchScroll,#codexBox{background:linear-gradient(170deg,var(--ink3),var(--ink2) 60%)!important;border:1px solid var(--line2)!important;box-shadow:0 24px 60px -20px rgba(0,0,0,.95)!important;border-radius:6px!important}
+#rlTitle,#codexTitle{color:var(--txt)!important;letter-spacing:.2em!important;font-size:15px!important}
+#rlInfo{color:var(--txt3)!important}
+.rlCard{background:var(--ink)!important;border:1px solid var(--line)!important;border-left:3px solid var(--txt3)!important;border-radius:4px!important;padding:13px 14px!important}
+.rlCard:active{background:rgba(53,230,224,.08)!important;border-color:var(--acc)!important;border-left-color:var(--acc)!important;transform:none!important}
+.rlName{color:var(--txt)!important;font-size:14px!important}
+.rlDesc{color:var(--txt2)!important;font-size:11px!important;line-height:1.5}
+.rlCount{color:var(--txt3)!important;letter-spacing:.1em}
+.rlIcon{filter:saturate(.7)}
+#pauseScreen .logo,#reviveScreen .logo,#overScreen .logo{font-size:clamp(24px,6.6vw,36px)!important;line-height:1.3!important;color:var(--txt)!important;letter-spacing:.12em!important;
+ background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;filter:none!important;animation:none!important;text-align:center;max-width:none;width:auto;padding-bottom:12px}
+#pauseScreen .logo::after,#reviveScreen .logo::after,#overScreen .logo::after{left:50%;transform:translateX(-50%)}
+#reviveScreen .logo::after,#overScreen .logo::after{background:var(--hot)}
+.nk-overlay{display:flex;flex-direction:column;align-items:center;gap:14px;width:100%;max-width:340px}
+#reviveInfo,#finalScore{color:var(--txt2)!important;font-size:13px!important;text-align:center;line-height:1.7;font-variant-numeric:tabular-nums}
+/* 结算：数据条 + 排行 */
+#overScreen{gap:0}
+.nk-result{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;width:100%;max-width:340px;margin:4px 0 16px}
+.nk-result div{background:var(--ink2);padding:11px 6px 9px;text-align:center}
+.nk-result b{display:block;font-size:18px;font-weight:800;color:var(--txt);font-variant-numeric:tabular-nums;line-height:1}
+.nk-result span{display:block;font-size:9px;color:var(--txt3);letter-spacing:.14em;margin-top:6px}
+#lbTabs{gap:0!important;border-bottom:1px solid var(--line2);width:100%;max-width:340px;margin:0 0 10px!important;justify-content:flex-start!important}
+#lbTabs .tb{background:none!important;border:none!important;border-radius:0!important;color:var(--txt3)!important;padding:9px 10px!important;font-size:11px!important;letter-spacing:.1em;position:relative}
+#lbTabs .tb.on{color:var(--txt)!important}
+#lbTabs .tb.on::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--acc)}
+#lbTabs #lbTabRich.on::after{background:var(--acc2)}
+#overBoard{background:var(--ink2)!important;border:1px solid var(--line)!important;border-radius:4px!important;color:var(--txt2)!important;width:100%!important;max-width:340px;height:184px!important;padding:4px 10px!important}
+#lbStatus{color:var(--txt3)!important;letter-spacing:.1em}
+/* ---------- HUD ---------- */
+.hud{top:calc(10px + env(safe-area-inset-top));left:12px;right:12px;align-items:flex-start}
+.bars{gap:5px;width:min(40vw,220px);padding-top:4px}
+.bar{height:8px;background:rgba(7,11,22,.72);border:1px solid rgba(255,255,255,.1);border-radius:1px;clip-path:polygon(0 0,100% 0,calc(100% - 5px) 100%,0 100%);box-shadow:none}
+.fill{border-radius:0;box-shadow:none!important}
+.hp{background:linear-gradient(90deg,#ff3b5c,#ff7a59);box-shadow:none!important}
+.en{background:linear-gradient(90deg,#2ad8e0,#6cf0d0);box-shadow:none!important}
+.stats{text-align:right;line-height:1.25;background:rgba(7,11,22,.55);padding:7px 10px 6px;border-radius:3px;border-right:2px solid var(--acc)}
+.stats .dist{font-size:24px;font-weight:800;color:var(--txt);text-shadow:none;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.stats .dist u{font-size:11px;color:var(--txt3);margin-left:3px;font-weight:600}
+.stats .score{font-size:12px;color:var(--txt2);font-weight:600;text-shadow:none;margin-top:2px}
+.stats .wave{font-size:10px;color:var(--txt3);letter-spacing:.16em;margin-top:2px}
+#coinVal{font-size:12px;font-weight:700;color:var(--acc2);text-shadow:none;margin-top:2px}
+.icobtn{width:38px;height:38px;border-radius:4px;background:rgba(7,11,22,.72);border:1px solid var(--line2);color:var(--txt2);font-size:14px}
+.icobtn:active{background:rgba(53,230,224,.14);color:var(--txt);transform:scale(.94)}
+#toast{color:var(--txt);font-size:18px;font-weight:800;letter-spacing:.14em;text-shadow:0 2px 10px rgba(0,0,0,.9);padding:9px 18px;background:rgba(7,11,22,.8);border-left:3px solid var(--acc);border-radius:2px}
+#taunt{color:var(--txt);font-size:15px;letter-spacing:.04em;background:rgba(7,11,22,.78);border:1px solid var(--line2);border-left:3px solid var(--hot);border-radius:3px;padding:8px 16px;text-shadow:none}
+#hint{color:var(--txt3);letter-spacing:.2em;font-size:11px}
+/* ---------- 图鉴 / 属性 / 公告 ---------- */
+#attrPanel>div>div:first-child>div:first-child{color:var(--txt)!important;letter-spacing:.2em!important}
+#attrEquipLine{color:var(--txt2)!important}
+#codexGrid>div,#codexDetail>div{border-radius:4px!important}
+#codexTab0,#codexTab1,#codexTab2,#codexTab3,#codexTab4{border-radius:3px!important;background:var(--ink)!important;color:var(--txt3)!important;border:1px solid var(--line)!important;font-weight:600!important;letter-spacing:.06em}
+#codexGold{background:rgba(255,182,72,.1)!important;border-color:rgba(255,182,72,.35)!important;color:var(--acc2)!important;border-radius:3px!important}
+#codexTitle{text-shadow:none!important}
+#patchListBox div{border-color:var(--line)!important;color:var(--txt2)!important;line-height:1.6}
+#audio129{background:var(--ink)!important;border-color:var(--line2)!important;border-radius:4px!important}
+#audio129 input[type=range]{accent-color:var(--acc);height:22px}
+#audio129 button{background:var(--ink3)!important;color:var(--acc)!important;border-color:var(--line2)!important;border-radius:3px!important}
+@media (min-width:700px){.nk-home{padding-top:48px;gap:24px}.nk-actions{flex-direction:row}.nk-actions .btn{flex:1}}
+
+</style>
 
 <div id="overScreen" class="panel hidden">
+ <div class="nk-overlay">
   <div class="logo neon-title" id="overTitle"></div>
-  <div id="finalScore" style="color:#a0a8ff;margin-top:12px;font-size:14px">得分 0</div>
+  <div class="nk-result" id="nkResult"><div><b id="rkScore">0</b><span>得分</span></div><div><b id="rkDist">0</b><span>距离</span></div><div><b id="rkLv">1</b><span>武器</span></div><div><b id="rkCoin">0</b><span>金币</span></div></div><div id="finalScore" style="display:none">得分 0</div>
   <div id="board" style="display:none"></div>
     <div id="lbTabs" style="display:flex;gap:5px;justify-content:center;margin:8px 0 5px;flex-wrap:nowrap">
     <div class="tb on" id="lbTabAll" onclick="switchBoard('all')" style="padding:5px 8px;border-radius:14px;font-size:11px;cursor:pointer;background:linear-gradient(135deg,#00f2ff,#b026ff);color:#06111a;font-weight:700;user-select:none;white-space:nowrap">🌐普通</div>
@@ -230,18 +376,24 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030f;font-family:
   <div id="lbStatus" style="font-size:10px;color:#7fb8e0;margin-top:4px;min-height:14px;text-align:center"></div>
 <button class="btn btn-main" onclick="startGame(smartMode)">重新开始</button>
   <button onclick="backToHome()" style="margin-top:10px;padding:9px 34px;border-radius:20px;background:rgba(255,255,255,.07);border:1.5px solid rgba(160,168,255,.5);color:#b8c0ff;font-size:14px;cursor:pointer">🏠 回 主 页</button>
+ </div>
 </div>
 
 <div id="pauseScreen" class="panel hidden">
-  <div class="logo" style="font-size:clamp(26px,8vw,42px)">已暂停</div>
+ <div class="nk-overlay">
+  <div class="logo">已暂停</div>
+  <div class="nk-eyebrow">PAUSED</div>
   <button class="btn btn-main" onclick="togglePause()">继续游戏</button>
+ </div>
 </div>
 
 <div id="reviveScreen" class="panel hidden">
+ <div class="nk-overlay">
   <div class="logo neon-title" id="reviveTitle"></div>
   <div id="reviveInfo" style="color:#a0a8ff;margin-top:12px;font-size:15px">剩余复活 3 次</div>
   <button class="btn btn-revive" onclick="doRevive()">复活继续</button>
   <button class="btn btn-ghost" onclick="doGiveUp()">放弃</button>
+ </div>
 </div>
 
 <div id="hud" class="hud hidden">
@@ -10205,9 +10357,7 @@ function setGunType(n){
     var bs=document.querySelectorAll("[data-gun-btn]");
     for(var i=0;i<bs.length;i++){
       var v=parseInt(bs[i].getAttribute("data-gun-btn"),10);
-      bs[i].style.background=(v===n)?"rgba(0,242,255,.2)":"rgba(255,255,255,.06)";
-      bs[i].style.borderColor=(v===n)?"#00f2ff":"rgba(160,168,255,.4)";
-      bs[i].style.color=(v===n)?"#00f2ff":"#b8c0ff";
+      bs[i].classList.toggle("on",v===n);
     }
     var t=document.getElementById("gunTypeTag");
     if(t)t.textContent="当前枪型："+GUN_TYPE_NAMES[n];
@@ -10217,17 +10367,13 @@ function setGunType(n){
   try{
     var host=document.getElementById("gunTypePicker");
     if(!host)return;
-    var title=document.createElement("div");
-    title.style.cssText="font-size:11px;color:#6a7fb8;margin-bottom:6px";
-    title.textContent="选择枪型";
-    host.appendChild(title);
     var row=document.createElement("div");
-    row.style.cssText="display:flex;gap:5px;justify-content:center;flex-wrap:wrap;padding:0 8px";
+    row.style.cssText="display:contents";
     for(var i=0;i<8;i++){
       (function(idx){
         var btn=document.createElement("button");
         btn.setAttribute("data-gun-btn",String(idx));
-        btn.style.cssText="padding:5px 10px;border-radius:12px;font-size:10px;background:rgba(255,255,255,.06);border:1px solid rgba(160,168,255,.4);color:#b8c0ff;cursor:pointer";
+        btn.style.cssText="";
         btn.textContent=GUN_TYPE_ICONS[idx]+" "+GUN_TYPE_NAMES[idx];
         btn.onclick=function(){setGunType(idx);};
         btn.addEventListener("touchend",function(ev){ev.stopPropagation();setGunType(idx);},{passive:true});
@@ -10264,7 +10410,7 @@ function closePatchNote(){
 (function(){
   try{
     var seen=localStorage.getItem("njs_patch");
-    if(seen!=="v13.0"){
+    if(seen!=="v13.1"){
       var d=document.getElementById("patchNote");
       if(d)d.style.display="flex";
       var sc=document.getElementById("patchScroll");
@@ -14935,7 +15081,7 @@ try{ setTimeout(function(){ if(typeof pendCount==="function"&&pendCount()>0)lbFl
       <button onclick="closePatchNote()" style="position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(13,17,38,.7);border:1.5px solid rgba(0,242,255,.5);color:#7fdcff;font-size:18px;line-height:1;cursor:pointer;pointer-events:auto;box-shadow:0 0 10px rgba(0,242,255,.25);padding:0">✕</button>
     </div>
     <div id="patchDate" style="text-align:center;margin-bottom:12px">
-    <div style="font-size:13px;font-weight:600;color:#9fb8e8;letter-spacing:1px">正式版 v13.0</div>
+    <div style="font-size:13px;font-weight:600;color:#9fb8e8;letter-spacing:1px">正式版 v13.1</div>
     <div id="patchDateText" style="font-size:10px;color:#5a6f9e;margin-top:3px;letter-spacing:1px">更新于 2026 年 10 月 30 日 23:38</div>
   </div>
     <div id="patchListBox" style="font-size:12.5px;line-height:1.9;color:#c8d8f0"></div>
@@ -16705,7 +16851,7 @@ bgmTickNew=function(){
 function audioControl129(){
  var p=$('pauseScreen');if(!p)return;var old=$('audio129');if(old)old.remove();var d=document.createElement('div');d.id='audio129';d.style.cssText='width:min(340px,88vw);margin:14px 0;padding:12px 16px;border:1px solid rgba(0,242,255,.25);border-radius:15px;background:rgba(9,13,36,.86);pointer-events:auto;text-align:left';
  d.innerHTML='<div style="color:#9beeff;font-size:13px;margin-bottom:8px">音乐与音效</div><div style="font-size:11px;color:#c6d2ff">配乐：<b id="bgmName129"></b> <button id="bgmNext129" style="float:right;padding:3px 10px;background:#18264c;color:#7feaff;border:1px solid #39759b;border-radius:10px">切换</button></div><label style="font-size:11px;color:#c6d2ff">音乐 <span id="mv129"></span><input id="musicVol129" type="range" min="0" max="100" style="width:100%"></label><label style="font-size:11px;color:#c6d2ff">音效 <span id="sv129"></span><input id="sfxVol129" type="range" min="0" max="100" style="width:100%"></label>';
- var cont=p.querySelector('.btn-cont');if(cont)p.insertBefore(d,cont);else p.appendChild(d);
+ var cont=p.querySelector('.btn-cont');if(cont)p.insertBefore(d,cont);else{var wrap=p.querySelector('.nk-overlay')||p;wrap.insertBefore(d,wrap.lastChild);}
  var names=['霓虹夜行','熔核脉冲','深空回响'];
  function sync(){$('bgmName129').textContent=names[bgmTrack];$('musicVol129').value=bgmVol;$('sfxVol129').value=sfxVol;$('mv129').textContent=bgmVol+'%';$('sv129').textContent=sfxVol+'%';}sync();
  $('bgmNext129').onclick=function(){bgmTrack=(bgmTrack+1)%3;startBgm();sync();saveAudio129();};
@@ -16740,7 +16886,7 @@ killEnemy=function(e,idx){
 };
 /* 公告 */
 function patchV129(){var box=$('patchListBox');if(!box)return;box.innerHTML='';var items=['🛠 全面审计：修复 51～60 级武器存档与购买校验','🛡 修复同一敌人重复结算、强化重复选择、复活状态异常','🪙 修复异常金币/装备存档与重复结算','🏆 修复低分覆盖高分、补传重复记录及离线重复请求','📱 加强输入、图鉴、怪物、Boss 与跨局状态回归'];for(var i=0;i<items.length;i++){var d=document.createElement('div');d.style.cssText='padding:7px 0;border-bottom:1px solid rgba(120,150,255,.10);font-size:12px;color:#dce5ff';d.textContent=items[i];box.appendChild(d);}}
-function closePatchNoteV129(){var d=$('patchNote');if(d){d.style.display='none';d.style.pointerEvents='none';}try{localStorage.setItem('njs_patch','v13.0');}catch(e){}}
+function closePatchNoteV129(){var d=$('patchNote');if(d){d.style.display='none';d.style.pointerEvents='none';}try{localStorage.setItem('njs_patch','v13.1');}catch(e){}}
 closePatchNote=closePatchNoteV129;patchV129();applyAudio129();
 /* v13.0 审计修复：统一校验、幂等结算、排行榜防回退 */
 function auditFinite(v,def,min,max,integer){
@@ -16846,6 +16992,23 @@ backToHome=function(){
 };
 /* 页面加载时规范化装备与待传数据 */
 try{auditLoadCodex();loadEquip();}catch(e){}
+
+/* v13.1 UI：结算数据条、选中态同步（不改键位与逻辑） */
+function nkSyncResult(){
+ try{var t=$('finalScore').textContent||'';
+  var m=t.match(/最终得分 (\d+)/);$('rkScore').textContent=m?m[1]:'0';
+  m=t.match(/距离 (\d+)/);$('rkDist').textContent=m?m[1]:'0';
+  m=t.match(/武器 Lv(\d+)/);$('rkLv').textContent=m?m[1]:'1';
+  m=t.match(/金币 \+(\d+)/);$('rkCoin').textContent=m?'+'+m[1]:'0';
+ }catch(e){}
+}
+setInterval(function(){try{if(!$('overScreen').classList.contains('hidden'))nkSyncResult();}catch(e){}},300);
+function nkSyncSel(){
+ try{var bs=document.querySelectorAll('[data-hero-btn]');for(var i=0;i<bs.length;i++)bs[i].classList.toggle('on',parseInt(bs[i].getAttribute('data-hero-btn'),10)===HERO);
+  var gp=$('gunTypePicker');if(gp){var kids=gp.children;for(var k=0;k<kids.length;k++){var sel=false;try{sel=(kids[k].getAttribute('data-gun-btn')===String(gunType))||(kids[k].style.borderColor||'').indexOf('0, 242, 255')>=0;}catch(_){ }kids[k].classList.toggle('on',sel);}}
+ }catch(e){}
+}
+setInterval(nkSyncSel,250);
 </script>
 </body>
 </html>
