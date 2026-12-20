@@ -173,7 +173,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030f;font-family:
     <button onclick="openCodex(0)" style="padding:7px 22px;border-radius:18px;background:rgba(176,38,255,.1);border:1.5px solid rgba(176,38,255,.5);color:#c08bff;font-size:12px;cursor:pointer">📚 图鉴</button>
     <button onclick="openAttrPanel()" style="padding:7px 22px;border-radius:18px;background:rgba(61,255,122,.1);border:1.5px solid rgba(61,255,122,.5);color:#7dffa0;font-size:12px;cursor:pointer">⚡ 属性</button>
   </div>
-  <div id="verTag" style="text-align:center;font-size:10px;color:#3a4568;margin-top:6px;letter-spacing:1px">正式版 v12.9</div>
+  <div id="verTag" style="text-align:center;font-size:10px;color:#3a4568;margin-top:6px;letter-spacing:1px">正式版 v13.0</div>
   
   <div style="margin-top:10px;text-align:center">
     <div style="font-size:11px;color:#6a7fb8;margin-bottom:6px">选择角色</div>
@@ -10264,7 +10264,7 @@ function closePatchNote(){
 (function(){
   try{
     var seen=localStorage.getItem("njs_patch");
-    if(seen!=="v12.9"){
+    if(seen!=="v13.0"){
       var d=document.getElementById("patchNote");
       if(d)d.style.display="flex";
       var sc=document.getElementById("patchScroll");
@@ -14935,7 +14935,7 @@ try{ setTimeout(function(){ if(typeof pendCount==="function"&&pendCount()>0)lbFl
       <button onclick="closePatchNote()" style="position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(13,17,38,.7);border:1.5px solid rgba(0,242,255,.5);color:#7fdcff;font-size:18px;line-height:1;cursor:pointer;pointer-events:auto;box-shadow:0 0 10px rgba(0,242,255,.25);padding:0">✕</button>
     </div>
     <div id="patchDate" style="text-align:center;margin-bottom:12px">
-    <div style="font-size:13px;font-weight:600;color:#9fb8e8;letter-spacing:1px">正式版 v12.9</div>
+    <div style="font-size:13px;font-weight:600;color:#9fb8e8;letter-spacing:1px">正式版 v13.0</div>
     <div id="patchDateText" style="font-size:10px;color:#5a6f9e;margin-top:3px;letter-spacing:1px">更新于 2026 年 10 月 30 日 23:38</div>
   </div>
     <div id="patchListBox" style="font-size:12.5px;line-height:1.9;color:#c8d8f0"></div>
@@ -15527,12 +15527,12 @@ try{ setTimeout(function(){ if(typeof pendCount==="function"&&pendCount()>0)lbFl
     var seen={1:true},valid=[1];
     for(var i=0;i<o.weapons.length;i++){
       var lv=o.weapons[i];
-      if(typeof lv==="number"&&isFinite(lv)&&lv>=1&&lv<=50&&Math.floor(lv)===lv&&!seen[lv]){
+      if(typeof lv==="number"&&isFinite(lv)&&lv>=1&&lv<=60&&Math.floor(lv)===lv&&!seen[lv]){
         seen[lv]=true;valid.push(lv);
       }
     }
     o.weapons=valid;
-    if(typeof o.equipped!=="number"||!isFinite(o.equipped)||o.equipped<1||o.equipped>50||Math.floor(o.equipped)!==o.equipped||!seen[o.equipped])o.equipped=1;
+    if(typeof o.equipped!=="number"||!isFinite(o.equipped)||o.equipped<1||o.equipped>60||Math.floor(o.equipped)!==o.equipped||!seen[o.equipped])o.equipped=1;
     if(!Array.isArray(o.mobs))o.mobs=[];
     if(!Array.isArray(o.boss))o.boss=[];
     if(typeof o.gold!=="number"||!isFinite(o.gold)||o.gold<0)o.gold=0;
@@ -16739,9 +16739,113 @@ killEnemy=function(e,idx){
  }
 };
 /* 公告 */
-function patchV129(){var box=$('patchListBox');if(!box)return;box.innerHTML='';var items=['🔫 武器图鉴补齐至 Lv.60，新增终阶武装分类','👤 角色皮肤局内真实换装，修复角色编号与属性错位','💎 19 款枪皮三维结构回归，继续使用武器合成缓存','🎵 三首配乐可切换，音乐与音效独立调节并保存','⚠ 猎杀遭遇增加提前预警','⚔ 八类武器加入独立连杀羁绊','⚡ 保留 v12.8 性能修复与完整枪口特效'];for(var i=0;i<items.length;i++){var d=document.createElement('div');d.style.cssText='padding:7px 0;border-bottom:1px solid rgba(120,150,255,.10);font-size:12px;color:#dce5ff';d.textContent=items[i];box.appendChild(d);}}
-function closePatchNoteV129(){var d=$('patchNote');if(d){d.style.display='none';d.style.pointerEvents='none';}try{localStorage.setItem('njs_patch','v12.9');}catch(e){}}
+function patchV129(){var box=$('patchListBox');if(!box)return;box.innerHTML='';var items=['🛠 全面审计：修复 51～60 级武器存档与购买校验','🛡 修复同一敌人重复结算、强化重复选择、复活状态异常','🪙 修复异常金币/装备存档与重复结算','🏆 修复低分覆盖高分、补传重复记录及离线重复请求','📱 加强输入、图鉴、怪物、Boss 与跨局状态回归'];for(var i=0;i<items.length;i++){var d=document.createElement('div');d.style.cssText='padding:7px 0;border-bottom:1px solid rgba(120,150,255,.10);font-size:12px;color:#dce5ff';d.textContent=items[i];box.appendChild(d);}}
+function closePatchNoteV129(){var d=$('patchNote');if(d){d.style.display='none';d.style.pointerEvents='none';}try{localStorage.setItem('njs_patch','v13.0');}catch(e){}}
 closePatchNote=closePatchNoteV129;patchV129();applyAudio129();
+/* v13.0 审计修复：统一校验、幂等结算、排行榜防回退 */
+function auditFinite(v,def,min,max,integer){
+ if(typeof v!=='number'||!isFinite(v))return def;
+ if(integer)v=Math.floor(v);
+ return Math.max(min,Math.min(max,v));
+}
+function auditCodex(raw){
+ var o=raw&&typeof raw==='object'&&!Array.isArray(raw)?raw:{};
+ var arr=Array.isArray(o.weapons)?o.weapons:[1],seen={1:true},valid=[1];
+ for(var i=0;i<arr.length;i++){var n=arr[i];if(typeof n==='number'&&isFinite(n)&&Math.floor(n)===n&&n>=1&&n<=60&&!seen[n]){seen[n]=true;valid.push(n);}}
+ o.weapons=valid;
+ o.gold=auditFinite(o.gold,0,0,1e12,true);o.lifetime=auditFinite(o.lifetime,o.gold,o.gold,1e12,true);
+ var eq=o.equipped;if(typeof eq!=='number'||!isFinite(eq)||Math.floor(eq)!==eq||!seen[eq])eq=valid[valid.length-1]||1;
+ o.equipped=eq;var ty=o.eqType;if(typeof ty!=='number'||!isFinite(ty)||Math.floor(ty)!==ty||ty<0||ty>7)ty=Math.min(7,Math.floor((eq-1)/7));o.eqType=ty;
+ if(!Array.isArray(o.mobs))o.mobs=[];if(!Array.isArray(o.boss))o.boss=[];
+ o.mobs=o.mobs.filter(function(x){return typeof x==='string';});o.boss=o.boss.filter(function(x){return typeof x==='number'&&isFinite(x)&&x>=0&&x<=10;});
+ if(o.skin&&!SKIN_DEF[o.skin])o.skin='basicWhite';
+ return o;
+}
+function auditLoadCodex(){var raw={};try{raw=JSON.parse(localStorage.getItem('njs_codex')||'{}');}catch(e){}var o=auditCodex(raw);try{localStorage.setItem('njs_codex',JSON.stringify(o));}catch(e){}return o;}
+/* 游戏启动不得直接信任原始存档 */
+var _auditLoadEquip=loadEquip;
+loadEquip=function(){
+ var o=auditLoadCodex();currentSkin=o.skin&&SKIN_DEF[o.skin]?o.skin:'basicWhite';
+ var list=ROLE_SKIN_DEF[HERO]||[],ok=false;for(var i=0;i<list.length;i++)if(list[i].id===currentRoleSkin)ok=true;
+ if(!ok)currentRoleSkin=list.length?list[0].id:null;
+ _attrApplied=totalAttr();
+};
+var _auditResetGame=resetGame;
+resetGame=function(){
+ auditLoadCodex();_auditResetGame();
+ var o=auditLoadCodex();gunLevel=o.equipped;gunType=o.eqType;setGunLv(gunLevel);_attrApplied=totalAttr();
+ if(typeof synergyStep!=='undefined')synergyStep=[0,0,0,0,0,0,0,0];
+ if(typeof huntWarning!=='undefined')huntWarning=0;
+ if(typeof backToHome!=='undefined'){backToHome._submitted=false;backToHome._reviveSubmitted=false;}
+};
+setHero=(function(old){return function(n){old(n);var list=ROLE_SKIN_DEF[HERO]||[],ok=false;for(var i=0;i<list.length;i++)if(list[i].id===currentRoleSkin)ok=true;if(!ok)currentRoleSkin=list.length?list[0].id:null;saveEquip();_attrApplied=totalAttr();};})(setHero);
+/* 购买、装备使用同一存档校验 */
+cxState=function(){return auditCodex(cxLoad());};
+cxEquipWeapon=function(lv){var o=cxState();if(typeof lv!=='number'||!isFinite(lv)||Math.floor(lv)!==lv||lv<1||lv>60||o.weapons.indexOf(lv)<0)return;o.equipped=lv;o.eqType=Math.min(7,Math.floor((lv-1)/7));cxSave(o);gunLevel=lv;gunType=o.eqType;setGunLv(lv);};
+cxBuyWeapon=function(lv){
+ var o=cxState();if(typeof lv!=='number'||Math.floor(lv)!==lv||lv<1||lv>60)return;
+ if(o.weapons.indexOf(lv)>=0){showToast('该武器已解锁');return;}
+ var price=100+lv*30;if(o.gold<price){showToast('金币不足（当前 🪙'+o.gold+'）');return;}
+ o.gold-=price;o.weapons.push(lv);cxSave(o);showToast('解锁 Lv.'+lv+'!');try{codexShowWeapon(lv);codexRenderWeapons();}catch(e){}
+};
+/* 结算、死亡、复活只允许有效状态触发一次 */
+settleCoins=function(){
+ var amount=auditFinite(coinCount,0,0,1e9,true);coinCount=0;if(amount<=0){coinHud();return;}
+ var o=auditLoadCodex();o.gold=Math.min(1e12,o.gold+amount);o.lifetime=Math.min(1e12,o.lifetime+amount);try{localStorage.setItem('njs_codex',JSON.stringify(o));}catch(e){}
+ _lastCoinGain=auditFinite(_lastCoinGain,0,0,1e12,true)+amount;coinHud();
+};
+var _auditKill=killEnemy;
+killEnemy=function(e,idx){if(!e||e._rewarded)return;e._rewarded=true;_auditKill(e,idx);};
+rlPick=function(idx){if(gameState!=='rlchoice'||!Array.isArray(RL_CHOICE))return;var c=RL_CHOICE[idx];if(!c||typeof c.apply!=='function')return;RL_CHOICE=null;c.apply();RL_UPGRADES_TAKEN++;var panel=$('rlPanel');if(panel)panel.style.display='none';gameState='playing';timeScale=1;if(defenseMode)defAfterChoice();showToast(c.icon+' '+c.name+'!');sfx(800,'sine',.2,.08,1600);spawnShockRing(player.x,player.y-30,'#ffe600',120);};
+var _doReviveAudit=doRevive;
+doRevive=function(){if(gameState!=='revive'||!player||!player.dead)return;_doReviveAudit();};
+/* 网络记录结构校验与失败退避 */
+function auditArray(v){return Array.isArray(v)?v.filter(function(x){return x&&typeof x==='object'&&!Array.isArray(x);}):[];}
+myIdsLoad=function(){try{var a=JSON.parse(localStorage.getItem('njs_my_ids')||'[]');return Array.isArray(a)?a.filter(function(x){return typeof x==='string'||typeof x==='number';}).slice(-200):[];}catch(e){return [];}};
+myRecsLoad=function(){try{return auditArray(JSON.parse(localStorage.getItem('njs_my_recs')||'[]')).slice(-200);}catch(e){return [];}};
+pendLoad=function(){try{return auditArray(JSON.parse(localStorage.getItem('njs_pending')||'[]')).filter(function(r){return typeof r.name==='string'&&isFinite(Number(r.score))&&(r.gamemode==='normal'||r.gamemode==='smart');}).slice(-30);}catch(e){return [];}};
+var _auditLbFetchAll=lbFetchAll;
+lbFetchAll=function(){if(lbFlushPending._active)return;_auditLbFetchAll();};
+/* 补传由 lbSubmit 统一去重，失败停止本轮，不继续打满请求 */
+lbFlushPending=function(){
+ if(lbFlushPending._active)return;var a=pendLoad();if(!a.length)return;lbFlushPending._active=true;lbStat('补传 '+a.length+' 条待同步…');
+ var rec=a[0];lbSubmit(Number(rec.score)||0,Number(rec.dist)||0,rec);
+};
+var _auditSubmit=lbSubmit;
+lbSubmit=function(sc,ds,queued){
+ sc=auditFinite(Number(sc),0,0,1e12,true);ds=auditFinite(Number(ds),0,0,1e9,true);
+ var gm=queued&&queued.gamemode==='smart'?'smart':(smartMode?'smart':'normal');
+ var nm=queued&&queued.name?String(queued.name).slice(0,12):lbGetName();
+ var lifetime=queued?auditFinite(Number(queued.lifetime_coins),0,0,1e12,true):0;
+ if(!queued){try{var o=auditLoadCodex();lifetime=o.lifetime;}catch(e){}}
+ var rec={name:nm,score:sc,dist:ds,lv:queued?auditFinite(Number(queued.lv),1,1,60,true):gunLevel,gamemode:gm,lifetime_coins:lifetime};
+ /* 使用独立请求：已有记录保留最高分、最远距离和最高终身金币 */
+ var q=new XMLHttpRequest();q.open('GET',LB_URL+'/rest/v1/scores?name=eq.'+encodeURIComponent(nm)+'&gamemode=eq.'+gm+'&select=id,score,dist,lv,lifetime_coins&order=score.desc&limit=1',true);
+ q.setRequestHeader('apikey',LB_KEY);q.setRequestHeader('Authorization','Bearer '+LB_KEY);q.timeout=8000;
+ function fail(msg){pendAdd(rec);lbStat(msg+'·已存待同步('+pendCount()+')');if(lbFlushPending._active)lbFlushPending._active=false;}
+ function done(){if(queued)pendRemove(queued);if(lbFlushPending._active)lbFlushPending._active=false;saveScore(sc,ds);if(lbView==='rich')lbFetchRich();else lbFetchAll();}
+ q.onload=function(){
+  var old=null;try{var rows=JSON.parse(q.responseText||'[]');if(q.status===200&&Array.isArray(rows)&&rows.length)old=rows[0];}catch(e){}
+  if(q.status!==200){fail('查询失败');return;}
+  var body={name:nm,score:old?Math.max(sc,auditFinite(old.score,0,0,1e12,true)):sc,dist:old?Math.max(ds,auditFinite(old.dist,0,0,1e9,true)):ds,lv:Math.max(rec.lv,old?auditFinite(old.lv,1,1,60,true):1),gamemode:gm,lifetime_coins:Math.max(lifetime,old?auditFinite(old.lifetime_coins,0,0,1e12,true):0)};
+  if(old&&body.score===old.score&&body.dist===old.dist&&body.lifetime_coins===old.lifetime_coins){lbStat('本机已是最佳·无需更新');done();return;}
+  var x=new XMLHttpRequest();x.open(old?'PATCH':'POST',old?LB_URL+'/rest/v1/scores?id=eq.'+encodeURIComponent(old.id):LB_URL+'/rest/v1/scores',true);
+  x.setRequestHeader('apikey',LB_KEY);x.setRequestHeader('Authorization','Bearer '+LB_KEY);x.setRequestHeader('Content-Type','application/json');x.setRequestHeader('Prefer','return=representation');x.timeout=8000;
+  x.onload=function(){if(x.status<300){try{var r=JSON.parse(x.responseText||'[]');if(r&&r[0])myIdsAdd(r[0].id);}catch(e){}myRecsAdd(body.score,body.dist,Date.now());lbStat('已上传');done();}else fail('上传失败');};
+  x.onerror=function(){fail('离线');};x.ontimeout=function(){fail('超时');};try{x.send(JSON.stringify(body));}catch(e){fail('发送失败');}
+ };
+ q.onerror=function(){fail('查询离线');};q.ontimeout=function(){fail('查询超时');};try{q.send();}catch(e){fail('查询失败');}
+};
+/* 避免主页/结算重复保存同一局成绩 */
+saveScore=(function(old){return function(sc,ds){var k=(smartMode?'s':'n')+'|'+sc+'|'+ds;if(saveScore._last===k)return;saveScore._last=k;old(sc,ds);};})(saveScore);
+var _auditGiveUp=doGiveUp;doGiveUp=function(){if(gameState!=='revive'&&gameState!=='playing'&&gameState!=='paused'&&gameState!=='over')return;_auditGiveUp();};
+var _auditBackHome=backToHome;
+backToHome=function(){
+ if(gameState==='revive'&&score>0&&!backToHome._reviveSubmitted){backToHome._reviveSubmitted=true;try{lbSubmit(score,distance);}catch(e){}}
+ _auditBackHome();
+};
+/* 页面加载时规范化装备与待传数据 */
+try{auditLoadCodex();loadEquip();}catch(e){}
 </script>
 </body>
 </html>
