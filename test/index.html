@@ -149,6 +149,22 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030f;font-family:
   min-width:200px;max-width:86vw;
 }
 </style>
+<style>
+/* v13.3 视觉重构：主页角色展示与横滑 */
+.nk-hero-stage{height:190px;position:relative;overflow:hidden;border:1px solid rgba(80,220,220,.22);background:radial-gradient(ellipse at 50% 78%,rgba(53,230,224,.16),rgba(7,11,22,.1) 48%,transparent 70%),linear-gradient(145deg,#111d35,#080d1b);border-radius:6px;margin:0 0 10px;display:flex;align-items:center;justify-content:center}
+.nk-hero-stage:before{content:"SHOWCASE / 0";position:absolute;left:12px;top:10px;font:10px ui-monospace,monospace;letter-spacing:.18em;color:#5d6a8c}
+.nk-hero-stage:after{content:"";position:absolute;left:12px;right:12px;bottom:13px;height:1px;background:linear-gradient(90deg,transparent,#35e6e0,transparent);opacity:.65}
+#heroPreview132{width:240px;height:170px;position:relative;z-index:1}
+.nk-hero-meta{position:absolute;right:12px;bottom:21px;z-index:2;text-align:right;display:flex;flex-direction:column;gap:3px}.nk-hero-meta b{font-size:13px;color:#eef2ff}.nk-hero-meta span{font-size:10px;color:#7d9bb7}
+#heroStrip{cursor:grab;user-select:none;-webkit-user-select:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;touch-action:pan-x!important}
+#heroStrip.dragging{cursor:grabbing;scroll-snap-type:none}
+#heroStrip button{scroll-snap-align:start;transition:transform .16s,border-color .16s,background .16s}
+#heroStrip button.on{transform:translateY(-2px);box-shadow:0 5px 0 rgba(53,230,224,.14)}
+#gunTypePicker .row132{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x!important;padding:2px}.row132::-webkit-scrollbar{display:none}
+#gunTypePicker .row132>[data-gun-btn]{flex:0 0 auto!important;min-width:82px!important;padding:10px 12px!important;border-radius:4px!important;text-align:left!important;background:#0d1324!important;border:1px solid rgba(160,190,255,.14)!important;color:#9aa7c7!important}
+#gunTypePicker .row132>[data-gun-btn].on{background:rgba(53,230,224,.1)!important;border-color:#35e6e0!important;color:#35e6e0!important;transform:translateY(-2px)}
+.neon-title{animation:none!important;color:#eef2ff!important;background:none!important;filter:none!important}.neon-title::after{content:"";display:block;width:44px;height:2px;background:#ff4d6d;margin:10px auto 0}
+</style>
 </head>
 <body>
 <canvas id="game"></canvas>
@@ -182,6 +198,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030f;font-family:
 
     <div>
       <div class="nk-sec"><h3>角色</h3><span id="heroTag">当前角色：机甲战士</span></div>
+      <div class="nk-hero-stage"><canvas id="heroPreview132" width="240" height="170"></canvas><div class="nk-hero-meta"><b id="heroPreviewName132">机甲战士</b><span id="heroPreviewSkin132">当前装备</span></div></div>
       <div class="nk-strip" id="heroStrip">
         <button data-hero-btn="1" onclick="setHero(1)"><b>机甲战士</b><s>重装 · 稳定</s></button>
         <button data-hero-btn="2" onclick="setHero(2)"><b>二次元少女</b><s>轻快</s></button>
@@ -202,7 +219,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#05030f;font-family:
       <div class="nk-stat"><b>41</b><span>敌人种类</span></div>
     </div>
 
-    <div id="verTag">正式版 v13.1</div>
+    <div id="verTag">正式版 v13.3</div>
   </div>
 </div>
 
@@ -15108,7 +15125,7 @@ try{ setTimeout(function(){ if(typeof pendCount==="function"&&pendCount()>0)lbFl
       <button onclick="closePatchNote()" style="position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:rgba(13,17,38,.7);border:1.5px solid rgba(0,242,255,.5);color:#7fdcff;font-size:18px;line-height:1;cursor:pointer;pointer-events:auto;box-shadow:0 0 10px rgba(0,242,255,.25);padding:0">✕</button>
     </div>
     <div id="patchDate" style="text-align:center;margin-bottom:12px">
-    <div style="font-size:13px;font-weight:600;color:#9fb8e8;letter-spacing:1px">正式版 v13.1</div>
+    <div style="font-size:13px;font-weight:600;color:#9fb8e8;letter-spacing:1px">正式版 v13.3</div>
     <div id="patchDateText" style="font-size:10px;color:#5a6f9e;margin-top:3px;letter-spacing:1px">更新于 2026 年 10 月 30 日 23:38</div>
   </div>
     <div id="patchListBox" style="font-size:12.5px;line-height:1.9;color:#c8d8f0"></div>
@@ -17060,6 +17077,119 @@ function nkSyncSel(){
  }catch(e){}
 }
 setInterval(nkSyncSel,250);
+
+/* v13.3 角色横滑与展示模型 */
+(function(){
+ var strip=document.getElementById('heroStrip');if(!strip)return;var down=false,startX=0,startScroll=0,moved=false;
+ function begin(x){down=true;moved=false;startX=x;startScroll=strip.scrollLeft;strip.classList.add('dragging');}
+ function move(x){if(!down)return;var dx=x-startX;if(Math.abs(dx)>5)moved=true;strip.scrollLeft=startScroll-dx;}
+ function end(){if(!down)return;down=false;strip.classList.remove('dragging');}
+ strip.addEventListener('touchstart',function(e){if(e.touches.length)begin(e.touches[0].clientX);},{passive:true});
+ strip.addEventListener('touchmove',function(e){if(e.touches.length&&down){move(e.touches[0].clientX);if(moved)e.stopPropagation();}},{passive:true});
+ strip.addEventListener('touchend',end,{passive:true});strip.addEventListener('touchcancel',end,{passive:true});
+ strip.addEventListener('pointerdown',function(e){begin(e.clientX);try{strip.setPointerCapture(e.pointerId);}catch(_){}},{passive:true});
+ strip.addEventListener('pointermove',function(e){if(down)move(e.clientX);},{passive:true});strip.addEventListener('pointerup',end,{passive:true});strip.addEventListener('pointercancel',end,{passive:true});
+ strip.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+})();
+function heroPreview132(){
+ var cv=document.getElementById('heroPreview132');if(!cv||typeof drawHero!=='function')return;var c=cv.getContext('2d');c.clearRect(0,0,cv.width,cv.height);
+ c.save();c.translate(120,132);c.scale(1.48,1.48);try{drawHero(0,0,1,1,Math.floor(Date.now()/120)%8,true,0);}catch(e){}c.restore();
+ var n=document.getElementById('heroPreviewName132');if(n)n.textContent=(HERO_NAMES&&HERO_NAMES[HERO-1])||'角色';
+ var sk=document.getElementById('heroPreviewSkin132');if(sk)sk.textContent=currentRoleSkin||'默认涂装';
+}
+setInterval(heroPreview132,120);
+(function(){var h=document.getElementById('gunTypePicker');if(!h)return;var r=h.querySelector('div[style*="display:flex"]');if(r)r.classList.add('row132');})();
+
+/* v13.3 统一视觉模型：角色与武器共享展示语言 */
+var V133_COL={ink:'#07101f',mid:'#172844',metal:'#7f93ad',light:'#eaf7ff',cyan:'#35e6e0',blue:'#5aa8ff',pink:'#ff4d9d',gold:'#ffb648',red:'#ff4d6d',violet:'#9b7bff'};
+function v133Grad(c,x0,y0,x1,y1,a,b){var g=c.createLinearGradient(x0,y0,x1,y1);g.addColorStop(0,a);g.addColorStop(1,b);return g;}
+function v133Poly(c,p,fill,stroke,w){c.beginPath();for(var i=0;i<p.length;i++){if(i)c.lineTo(p[i][0],p[i][1]);else c.moveTo(p[i][0],p[i][1]);}c.closePath();c.fillStyle=fill;c.fill();if(stroke){c.strokeStyle=stroke;c.lineWidth=w||1;c.stroke();}}
+function v133Line(c,p,col,w){c.beginPath();for(var i=0;i<p.length;i++){if(i)c.lineTo(p[i][0],p[i][1]);else c.moveTo(p[i][0],p[i][1]);}c.strokeStyle=col;c.lineWidth=w||1;c.lineCap='round';c.lineJoin='round';c.stroke();}
+function v133Node(c,x,y,r,col,edge){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,6.283);c.fill();if(edge){c.strokeStyle=edge;c.lineWidth=1;c.stroke();}}
+function v133DrawHero(c,hero,phase,scale){
+ scale=scale||1;phase=phase||0;c.save();c.scale(scale,scale);var bob=Math.sin(phase*1.7)*2,step=Math.sin(phase*5)*3; c.translate(0,bob);
+ var C=V133_COL,accent=[C.cyan,C.pink,C.gold,C.violet,C.blue][hero-1]||C.cyan;
+ // ground ring
+ c.globalAlpha=.28;c.strokeStyle=accent;c.lineWidth=1;c.beginPath();c.ellipse(0,48,46+Math.sin(phase)*3,8,0,0,6.283);c.stroke();c.globalAlpha=1;
+ if(hero===1){ // mech: shoulder blocks, reactor, articulated legs
+  v133Poly(c,[[-25,-18],[-35,-12],[-31,8],[-20,4],[-16,-13]],C.mid,C.light,1);v133Poly(c,[[25,-18],[35,-12],[31,8],[20,4],[16,-13]],C.mid,C.light,1);
+  v133Poly(c,[[-17,-24],[17,-24],[24,18],[0,30],[-24,18]],v133Grad(c,0,-24,0,30,C.metal,C.ink),C.cyan,1.3);
+  v133Poly(c,[[-8,-16],[8,-16],[11,7],[0,15],[-11,7]],C.ink,C.cyan,1);v133Node(c,0,-1,5,C.cyan,C.light);
+  v133Line(c,[[-16,22],[-20,38],[-10,48]],C.metal,5);v133Line(c,[[16,22],[20,38],[10,48]],C.metal,5);v133Line(c,[[-20,38+step],[-9,48+step]],accent,2);v133Line(c,[[20,38-step],[9,48-step]],accent,2);
+  v133Poly(c,[[-11,-38],[0,-48],[11,-38],[8,-25],[-8,-25]],C.ink,C.cyan,1.2);v133Line(c,[[-5,-39],[5,-39]],C.light,2);
+  v133Line(c,[[-30,-5],[-44,10],[-36,20]],accent,4);v133Line(c,[[30,-5],[44,10],[36,20]],accent,4);
+ }else if(hero===2){ // anime: hair, jacket, skirt and twin ribbons
+  c.fillStyle=accent;c.beginPath();c.moveTo(-20,-24);c.quadraticCurveTo(-38,-10,-28,25);c.lineTo(-16,15);c.lineTo(0,30);c.lineTo(16,15);c.lineTo(28,25);c.quadraticCurveTo(38,-10,20,-24);c.closePath();c.fill();
+  c.fillStyle='#f4d8c8';c.beginPath();c.ellipse(0,-27,15,17,0,0,6.283);c.fill();
+  c.fillStyle='#ff8fc9';c.beginPath();c.arc(-14,-35,11,0,6.283);c.arc(14,-35,11,0,6.283);c.fill();
+  v133Poly(c,[[-16,-10],[16,-10],[22,22],[0,31],[-22,22]],'#f2f5ff',accent,1.2);v133Line(c,[[-12,0],[0,8],[12,0]],accent,2);
+  v133Line(c,[[-13,25],[-18,45+step],[-9,48+step]],'#f2f5ff',3);v133Line(c,[[13,25],[18,45-step],[9,48-step]],'#f2f5ff',3);
+  v133Line(c,[[-22,-6],[-38,6+step],[-29,14]],accent,3);v133Line(c,[[22,-6],[38,6-step],[29,14]],accent,3);
+  v133Node(c,-5,-28,2,C.ink);v133Node(c,5,-28,2,C.ink);
+ }else if(hero===3){ // fighter: broad torso, gloves, bandage
+  v133Poly(c,[[-22,-14],[22,-14],[27,25],[12,35],[-12,35],[-27,25]],v133Grad(c,0,-14,0,35,'#d4b89f','#6a443b'),C.gold,1);
+  v133Node(c,0,-31,15,'#c89478','#f3c6a4');v133Line(c,[[-10,-39],[0,-43],[10,-39]],C.ink,3);
+  v133Line(c,[[-20,-8],[-39,8+step],[-48,22+step]],'#d9a58b',7);v133Line(c,[[20,-8],[39,8-step],[48,22-step]],'#d9a58b',7);
+  v133Node(c,-49,24+step,7,C.red,C.gold);v133Node(c,49,24-step,7,C.red,C.gold);
+  v133Line(c,[[-10,31],[-16,48+step]],'#d9a58b',7);v133Line(c,[[10,31],[16,48-step]],'#d9a58b',7);
+  v133Line(c,[[-14,6],[14,6]],C.gold,2);v133Line(c,[[-9,14],[9,14]],C.gold,2);
+ }else if(hero===4){ // cyber samurai: helmet, coat panels, blade
+  v133Poly(c,[[-17,-30],[17,-30],[23,23],[0,37],[-23,23]],C.ink,C.violet,1.4);v133Poly(c,[[-14,-7],[0,4],[14,-7],[10,23],[-10,23]],'#272754',C.cyan,1);
+  v133Poly(c,[[-19,-42],[0,-53],[19,-42],[15,-28],[-15,-28]],C.ink,C.violet,1.3);v133Line(c,[[-10,-40],[10,-40]],C.cyan,2);
+  v133Line(c,[[-16,-16],[-32,10+step],[-27,28]],C.violet,5);v133Line(c,[[16,-16],[32,10-step],[27,28]],C.violet,5);
+  v133Line(c,[[-10,32],[-16,49+step]],C.ink,6);v133Line(c,[[10,32],[16,49-step]],C.ink,6);
+  v133Line(c,[[28,14+step],[54, -18+step]],C.light,3);v133Line(c,[[26,14+step],[55,-20+step]],C.cyan,1);
+ }else{ // whale maid: apron, fins, tail, crown
+  v133Poly(c,[[-20,-10],[20,-10],[29,30],[0,40],[-29,30]],v133Grad(c,0,-10,0,40,'#263d6c','#101b38'),C.blue,1.2);
+  v133Poly(c,[[-12,-5],[12,-5],[18,27],[0,34],[-18,27]],'#f3f7ff',C.cyan,1);v133Node(c,0,8,4,C.cyan,C.light);
+  c.fillStyle='#d8eefb';c.beginPath();c.ellipse(0,-30,15,17,0,0,6.283);c.fill();c.fillStyle=C.blue;c.beginPath();c.arc(-13,-33,8,0,6.283);c.arc(13,-33,8,0,6.283);c.fill();
+  v133Poly(c,[[-18,6],[-40,0],[-51,12],[-34,19]],C.blue,C.cyan,1);v133Poly(c,[[18,6],[40,0],[51,12],[34,19]],C.blue,C.cyan,1);
+  v133Line(c,[[-10,34],[-17,49+step]],'#d8eefb',5);v133Line(c,[[10,34],[17,49-step]],'#d8eefb',5);
+  v133Line(c,[[-5,39],[0,49+Math.sin(phase)*3],[5,39]],C.blue,4);
+ }
+ c.restore();
+}
+/* 统一武器视觉：每种枪型有独立轮廓，等级只增加真实结构 */
+function v133DrawWeapon(c,ty,L,skinId,T,mode){
+ var C=V133_COL,accent=[C.cyan,C.blue,C.gold,C.pink,C.cyan,C.violet,C.red,C.cyan][ty]||C.cyan;var tier=Math.min(5,Math.floor((L-1)/10));T=T||0;c.save();c.translate(0,0);c.lineJoin='round';
+ var glow=accent;c.strokeStyle=glow;c.lineWidth=1.4;
+ if(ty===0){v133Poly(c,[[-42,-10],[15,-10],[29,-4],[29,4],[15,10],[-42,10]],C.mid,C.light,1);v133Poly(c,[[-6,10],[10,10],[17,32],[2,36]],C.ink,accent,1);v133Line(c,[[-30,0],[22,0]],accent,2);}
+ else if(ty===1){v133Poly(c,[[-66,-7],[35,-7],[58,-2],[58,2],[35,7],[-66,7]],C.mid,C.light,1);v133Poly(c,[[-10,7],[12,7],[20,33],[0,38]],C.ink,accent,1);v133Line(c,[[-48,0],[50,0]],accent,2);}
+ else if(ty===2){v133Poly(c,[[-105,-4],[65,-4],[92,-1],[92,1],[65,4],[-105,4]],C.mid,C.light,1);v133Poly(c,[[-8,4],[11,4],[16,28],[0,32]],C.ink,accent,1);v133Line(c,[[-75,0],[82,0]],accent,2);}
+ else if(ty===3){for(var q=-1;q<=1;q+=2){v133Line(c,[[-52,q*8],[48,q*8]],C.mid,8);v133Line(c,[[-55,q*8],[48,q*8]],accent,1);}v133Poly(c,[[-12,-7],[15,-7],[24,26],[0,35],[-24,26]],C.ink,accent,1);}
+ else if(ty===4){v133Poly(c,[[-70,-9],[48,-9],[65,-3],[65,3],[48,9],[-70,9]],C.mid,C.light,1);for(var g=0;g<3+tier;g++){var gx=-35+g*22;v133Line(c,[[gx,-9],[gx,9]],accent,2);}v133Poly(c,[[-8,9],[11,9],[18,31],[0,36]],C.ink,accent,1);}
+ else if(ty===5){v133Poly(c,[[-42,-18],[35,-18],[51,0],[35,18],[-42,18]],C.ink,C.violet,1);v133Node(c,15,0,10,accent,C.light);for(var ar=0;ar<2+tier;ar++){c.strokeStyle=ar%2?C.cyan:C.violet;c.beginPath();c.arc(15,0,16+ar*8,T+ar,T+ar+4.4);c.stroke();}}
+ else if(ty===6){v133Poly(c,[[-42,-16],[42,-16],[56,-4],[56,4],[42,16],[-42,16]],C.mid,C.light,1);v133Poly(c,[[-20,-16],[-5,-31],[10,-16]],C.ink,accent,1);v133Line(c,[[-35,0],[48,0]],accent,3);v133Node(c,22,0,5,C.red,C.light);}
+ else{for(var d=0;d<3+tier;d++){var da=d*2.094+T;v133Node(c,Math.cos(da)*22,Math.sin(da)*22,7,accent,C.light);}v133Node(c,0,0,12,C.ink,accent);c.strokeStyle=C.cyan;c.beginPath();c.arc(0,0,28+tier*4,T,T+5.2);c.stroke();}
+ // 等级结构跃迁：每十级增加导轨，不用单纯放大
+ for(var z=0;z<tier;z++){var xx=-42+z*18;v133Line(c,[[xx,-12-z*2],[xx+8,-12-z*2]],C.light,1);v133Line(c,[[xx,12+z*2],[xx+8,12+z*2]],accent,1);}
+ c.restore();
+}
+
+/* 统一接入：主页、局内角色共用新角色模型 */
+var _oldDrawHero133=drawHero;
+drawHero=function(x,y,scale,facing,frame,onGround,vx){
+ ctx.save();ctx.translate(x,y);ctx.scale(facing||1,1);v133DrawHero(ctx,HERO,frame||0,scale||1);ctx.restore();
+};
+/* 统一接入：图鉴、局内武器共用新轮廓；缓存合成也使用这套函数 */
+function v133WeaponLen(ty){return [58,82,135,76,92,78,92,64][ty]||76;}
+function v133SkinAccent(skinId,ty){try{var p=(SKIN_DEF[skinId]||SKIN_DEF.basicWhite).pal||{};return p.ene||p.main||V133_COL.cyan;}catch(e){return V133_COL.cyan;}}
+var _oldDrawWeaponSkin3D133=drawWeaponSkin3D;
+drawWeaponSkin3D=function(c,weaponType,skinId,level,x,y,scale,flip,animTime,mode,viewW,viewH){
+ var ty=Math.max(0,Math.min(7,weaponType|0)),L=Math.max(1,Math.min(60,level|0)),len=v133WeaponLen(ty),T=animTime||0;
+ c.save();c.translate(x,y);if(flip)c.scale(-1,1);var sc=(mode==='game'?scale*.72:scale*.82);c.scale(sc,sc);
+ v133DrawWeapon(c,ty,L,skinId,T,mode);c.restore();
+ return {len:len*sc,hh:12*sc,muzzleX:len*sc,muzzleY:0,pal:(SKIN_DEF[skinId]||SKIN_DEF.basicWhite).pal,skin:SKIN_DEF[skinId]||SKIN_DEF.basicWhite,engine:'v133'};
+};
+var _oldGunComposite133=gunComposite;
+gunComposite=function(ty,L,sk,T){
+ var frame=Math.floor(T*6)%6,key='v133|'+ty+'|'+sk+'|'+L+'|'+frame,hit=_gunComposite[key];if(hit)return hit;
+ var cv=document.createElement('canvas');cv.width=340;cv.height=210;var c=cv.getContext('2d');c.translate(170,105);v133DrawWeapon(c,ty,L,sk,T,'game');
+ var info={len:v133WeaponLen(ty),muzzleX:v133WeaponLen(ty),muzzleY:0,pal:(SKIN_DEF[sk]||SKIN_DEF.basicWhite).pal};var out={cv:cv,ox:170,oy:105,info:info};_gunComposite[key]=out;var ks=Object.keys(_gunComposite);if(ks.length>32)delete _gunComposite[ks[0]];return out;
+};
+/* 局内武器绘制的枪口长度同步新模型 */
+_gunLenPx=v133WeaponLen(gunType||0);
+
 </script>
 </body>
 </html>
